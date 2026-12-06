@@ -42,12 +42,16 @@ Before running Paxel from the current repository folder:
 
 Execute phases strictly in order.
 
-### Phase 1: Environment Gate (Fail-Fast)
+### Phase 1: Environment Gate & Token Clarity (Fail-Fast)
 
 Inspect the `--preflight` output:
 - **If Docker Desktop is NOT running (exit code `1`):** Stop immediately. Instruct the user to open **Docker Desktop**, wait 10–20 seconds until the bottom-left engine indicator turns green (**"Engine running"**), or pass `--start-docker` on Windows.
 - **If Git Bash is missing on Windows:** Report the missing binary and ask for the custom `bash.exe` path (`--bash-path`).
 - **If zero session transcripts are found across any harness:** Inform the user before running so they do not waste a 10–20 minute container run on empty logs.
+- **Token & Auth Clarity:** Always explain the authentication model upfront:
+  - **Local Guest Mode (Default):** No token required. Analysis runs locally with zero cloud upload; generates local AST metrics and YC Patches.
+  - **YC Founder Account (Optional):** Requires 1-click browser device authorization (`https://paxel.ycombinator.com/auth/cli`) or saved token in `~/.paxel/token` to publish to the online founder profile.
+- **Day 0 Zero-Hallucination Guardrail:** If no previous container benchmark has run (`~/.paxel/history.json` or `.agents/paxel-history.md` has no scores), strictly report **"Status: UNCALIBRATED (Day 0)"**. NEVER fabricate mock scores (e.g. "The Velocity Machine", "Steering: 88").
 
 ### Phase 2: Scope & Privacy Selection
 
@@ -95,7 +99,8 @@ When the user shares their resulting **YC Builder Profile** (scores across Steer
 1. **Never Launch Paxel While Docker Is Stopped:** Always run `--preflight` first; never blindly pipe `curl ... | bash` into a failing daemon.
 2. **Never Mount Regulated/Client Repos Without Asking:** If the current folder appears to be a confidential banking/enterprise workspace, default to recommending `--mode no-repo` and ask for confirmation.
 3. **Never Claim Completion Before Device Auth & Container Exit:** Paxel requires interactive browser sign-in and takes 10–20 minutes; never report a finished Builder Profile without real terminal confirmation.
-4. **Never Hardcode Credentials or Tokens:** Paxel uses interactive device-code authentication; never store YC credentials in repo files.
+4. **Never Fabricate Uncalibrated Scores:** Do not hallucinate or simulate archetypes or 5-axis scores when no benchmark has actually finished.
+5. **Never Hardcode Credentials or Tokens:** Paxel uses interactive device-code authentication; never store YC credentials in repo files.
 
 ---
 

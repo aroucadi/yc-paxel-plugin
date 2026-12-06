@@ -193,6 +193,141 @@
     50% { opacity: 0.4; transform: scale(0.85); }
   }
 
+  .interactive-badge {
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .interactive-badge:hover {
+    border-color: var(--yc-orange);
+    background: var(--bg-card);
+  }
+  .badge-action-pill {
+    background: var(--yc-orange-dim);
+    color: var(--yc-orange);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-left: 4px;
+  }
+
+  /* Auth Drawer / Modal */
+  .auth-modal-backdrop {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .auth-modal-backdrop.open { display: flex; }
+  .auth-modal {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    width: 90%;
+    max-width: 520px;
+    box-shadow: 0 16px 32px rgba(0,0,0,0.7);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .auth-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+  }
+  .auth-modal-title {
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .auth-modal-close {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .auth-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .auth-card.selected {
+    border-color: var(--terminal-green);
+    background: var(--terminal-green-dim);
+  }
+  .auth-card-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .auth-card-desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  .auth-input-group {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .auth-input {
+    flex: 1;
+    background: var(--bg-base);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 6px 8px;
+    border-radius: 4px;
+  }
+  .auth-btn-secondary {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .auth-btn-secondary:hover {
+    border-color: var(--yc-orange);
+    color: var(--yc-orange);
+  }
+  .auth-btn-primary {
+    background: var(--yc-orange);
+    border: none;
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
   /* Day 0 Notice Banner */
   .day0-banner {
     background: var(--bg-surface);
@@ -658,10 +793,11 @@
         <span class="pulse-dot"></span>
         <span>Docker: RUNNING v29.0.1 (macOS/Linux/Win)</span>
       </div>
-      <div class="badge" id="token-badge">
-        <span class="pulse-dot amber"></span>
-        <span>Token: NOT CONFIGURED (Device Auth)</span>
-      </div>
+      <button class="badge interactive-badge" id="token-badge" type="button" title="Click to view auth mode (Local Guest or YC Account link)">
+        <span class="pulse-dot" id="token-dot" style="background-color: var(--terminal-green); box-shadow: 0 0 8px var(--terminal-green);"></span>
+        <span id="token-badge-text">Mode: Local Guest (Offline)</span>
+        <span class="badge-action-pill">Configure</span>
+      </button>
       <div class="badge">
         <svg class="icon-svg" style="fill: var(--yc-orange);" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-14a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 4a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/></svg>
         <span id="session-count-text">139 Sessions Discovered</span>
@@ -677,7 +813,12 @@
     <div class="day0-banner-text">
       <strong>STATUS: UNCALIBRATED // DAY 0</strong> — 139 agent transcripts discovered in <code>~/.gemini/antigravity/brain</code>. No container benchmark recorded yet for this workspace.
     </div>
-    <span style="color: var(--text-muted); font-size: 10px;">ID: INITIAL_STATE</span>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button class="auth-btn-primary" id="day0-ignite-btn" type="button" style="padding: 4px 10px; font-size: 10px;">
+        ⚡ Ignite Benchmark
+      </button>
+      <span style="color: var(--text-muted); font-size: 10px;">ID: INITIAL_STATE</span>
+    </div>
   </div>
 
   <!-- 2. SCOPE & PRIVACY SWITCHER -->
@@ -877,6 +1018,59 @@
   </div>
 </main>
 
+<!-- AUTH MODAL / DRAWER -->
+<div class="auth-modal-backdrop" id="auth-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+  <div class="auth-modal">
+    <div class="auth-modal-header">
+      <div class="auth-modal-title" id="auth-modal-title">
+        <svg class="icon-svg" style="fill: var(--yc-orange); width: 16px; height: 16px;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span>YC Paxel Authentication & Privacy Mode</span>
+      </div>
+      <button class="auth-modal-close" id="auth-modal-close" type="button" aria-label="Close dialog">&times;</button>
+    </div>
+
+    <!-- Mode 1: Local Guest (Offline) -->
+    <div class="auth-card selected" id="card-mode-guest">
+      <div class="auth-card-title">
+        <span>Option 1: Local Guest Mode (Active)</span>
+        <span style="color: var(--terminal-green); font-size: 10px; font-family: var(--font-mono);">ZERO CLOUD UPLOAD</span>
+      </div>
+      <div class="auth-card-desc">
+        Runs AST redaction, transcript metrics, and YC Patch synthesis strictly on your local machine. No YC account or token required. Your code and logs never leave your device.
+      </div>
+      <button class="auth-btn-secondary" id="btn-select-guest" type="button" style="align-self: flex-start; margin-top: 4px;">
+        Use Local Guest Mode
+      </button>
+    </div>
+
+    <!-- Mode 2: Link YC Founder Account -->
+    <div class="auth-card" id="card-mode-yc">
+      <div class="auth-card-title">
+        <span>Option 2: Link YC Founder Profile (Optional)</span>
+        <span style="color: var(--yc-orange); font-size: 10px; font-family: var(--font-mono);">SYNC TO PAXEL.YCOMBINATOR.COM</span>
+      </div>
+      <div class="auth-card-desc">
+        Publish your 5-axis Builder Profile to your YC founder profile to share with batchmates, track cross-device progress, or attach to applications.
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px;">
+        <div style="display: flex; gap: 6px;">
+          <button class="auth-btn-secondary" id="btn-open-device-auth" type="button" style="flex: 1; text-align: center;">
+            ⚡ 1-Click Browser Device Sign-In
+          </button>
+        </div>
+
+        <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);">OR PASTE YC UPLOAD TOKEN:</div>
+        <div class="auth-input-group">
+          <input class="auth-input" id="auth-token-input" type="password" placeholder="yk_..." autocomplete="off"/>
+          <button class="auth-btn-primary" id="btn-save-token" type="button">Save Token</button>
+        </div>
+      </div>
+      <div id="auth-feedback-msg" style="font-size: 10px; font-family: var(--font-mono); color: var(--terminal-green); display: none;"></div>
+    </div>
+  </div>
+</div>
+
 <script>
   let isSimulated = false;
 
@@ -1063,7 +1257,7 @@
     emptyDiff.style.borderColor = 'var(--border-color)';
   }
 
-  // MCP Protocol
+  // MCP Protocol & Interactive Auth Modal
   const isInsideHost = window.parent && window.parent !== window;
   let rpcId = 100;
   function sendHostRPC(method, params = {}) {
@@ -1071,14 +1265,79 @@
     window.parent.postMessage({ jsonrpc: '2.0', id: ++rpcId, method, params }, '*');
   }
 
+  // Auth Modal Toggles
+  const tokenBadge = document.getElementById('token-badge');
+  const authModal = document.getElementById('auth-modal-backdrop');
+  const authClose = document.getElementById('auth-modal-close');
+  const btnSelectGuest = document.getElementById('btn-select-guest');
+  const btnOpenDevice = document.getElementById('btn-open-device-auth');
+  const btnSaveToken = document.getElementById('btn-save-token');
+  const authTokenInput = document.getElementById('auth-token-input');
+  const authFeedback = document.getElementById('auth-feedback-msg');
+  const tokenBadgeText = document.getElementById('token-badge-text');
+  const day0IgniteBtn = document.getElementById('day0-ignite-btn');
+
+  if (day0IgniteBtn) {
+    day0IgniteBtn.addEventListener('click', () => {
+      runBtn.click();
+    });
+  }
+
+  tokenBadge.addEventListener('click', () => {
+    authModal.classList.add('open');
+  });
+
+  authClose.addEventListener('click', () => {
+    authModal.classList.remove('open');
+  });
+
+  authModal.addEventListener('click', (e) => {
+    if (e.target === authModal) authModal.classList.remove('open');
+  });
+
+  btnSelectGuest.addEventListener('click', () => {
+    tokenBadgeText.textContent = 'Mode: Local Guest (Offline)';
+    document.getElementById('token-dot').style.backgroundColor = 'var(--terminal-green)';
+    document.getElementById('token-dot').style.boxShadow = '0 0 8px var(--terminal-green)';
+    authFeedback.style.display = 'block';
+    authFeedback.textContent = 'Active: Local Guest mode (Zero cloud upload).';
+    sendHostRPC('tools/call', { name: 'paxel_set_token', arguments: { token: '' } });
+    setTimeout(() => { authModal.classList.remove('open'); }, 800);
+  });
+
+  btnOpenDevice.addEventListener('click', () => {
+    window.open('https://paxel.ycombinator.com/auth/cli', '_blank');
+  });
+
+  btnSaveToken.addEventListener('click', () => {
+    const val = (authTokenInput.value || '').trim();
+    if (!val) return;
+    sendHostRPC('tools/call', { name: 'paxel_set_token', arguments: { token: val } });
+    tokenBadgeText.textContent = 'YC Account: LINKED';
+    authFeedback.style.display = 'block';
+    authFeedback.textContent = 'Token saved to ~/.paxel/token!';
+    setTimeout(() => { authModal.classList.remove('open'); }, 1000);
+  });
+
   if (isInsideHost) {
     sendHostRPC('ui/initialize', { name: 'yc-paxel-studio', version: '1.0.0' });
     sendHostRPC('ui/notifications/initialized', {});
+    sendHostRPC('tools/call', { name: 'paxel_preflight', arguments: {} });
+
     window.addEventListener('message', (e) => {
       const msg = e.data;
       if (!msg || typeof msg !== 'object') return;
-      if (msg.result?.structuredContent && msg.result.structuredContent.calibrated) {
-        renderCalibratedState(msg.result.structuredContent);
+      if (msg.result?.structuredContent) {
+        const sc = msg.result.structuredContent;
+        if (sc.tokenFound) {
+          tokenBadgeText.textContent = 'YC Account: LINKED';
+        }
+        if (sc.sessionsDiscovered) {
+          document.getElementById('session-count-text').textContent = `${sc.sessionsDiscovered} Sessions Discovered`;
+        }
+        if (sc.calibrated) {
+          renderCalibratedState(sc);
+        }
       }
     });
   }

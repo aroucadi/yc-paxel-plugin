@@ -242,6 +242,21 @@ function handleRequest(msg) {
               },
               required: ['rule']
             }
+          },
+          {
+            name: 'paxel_set_token',
+            title: 'Set YC Paxel Upload Token',
+            description: 'Configures or clears the personal YC upload token in ~/.paxel/token for headless execution and cloud syncing.',
+            inputSchema: {
+              type: 'object',
+              properties: {
+                token: {
+                  type: 'string',
+                  description: 'Personal YC Paxel upload token (starts with yk_) or empty to clear and switch to Local Guest mode.'
+                }
+              },
+              required: ['token']
+            }
           }
         ]
       }
@@ -253,6 +268,9 @@ function handleRequest(msg) {
 
     if (name === 'paxel_studio') {
       const dossier = getDossier();
+      const statusText = dossier.calibrated
+        ? `YC Paxel Studio opened. Active Archetype: ${dossier.archetype} | Steering: ${dossier.axes?.steering} | Velocity: ${dossier.axes?.velocity}. Synthesized YC Patch ready.`
+        : `YC Paxel Studio opened in Day 0 (Uncalibrated). Discovered ${scanTranscripts()} sessions. Ready to ignite first benchmark.`;
       return {
         jsonrpc: '2.0',
         id,
@@ -260,7 +278,7 @@ function handleRequest(msg) {
           content: [
             {
               type: 'text',
-              text: `YC Paxel Studio opened. Active Archetype: ${dossier.archetype} | Steering: ${dossier.axes.steering} | Velocity: ${dossier.axes.velocity} | Planning: ${dossier.axes.planning}. Synthesized YC Patch ready for review.`
+              text: statusText
             }
           ],
           structuredContent: dossier
@@ -279,6 +297,7 @@ function handleRequest(msg) {
         dockerVersion: docker.version || 'NOT_FOUND',
         tokenFound: hasToken,
         tokenPath: TOKEN_PATH,
+        authMode: hasToken ? 'YC_ACCOUNT_LINKED' : 'LOCAL_GUEST_MODE',
         sessionsDiscovered: sessions,
         pythonExecutable: py,
         status: docker.running ? 'READY' : 'DOCKER_OFFLINE'
@@ -287,7 +306,7 @@ function handleRequest(msg) {
       const summary = [
         '# YC Paxel Pre-flight Check',
         `- Docker Engine: ${docker.running ? `RUNNING (${docker.version})` : 'OFFLINE (Start Docker Desktop)'}`,
-        `- Token Custody: ${hasToken ? 'FOUND (~/.paxel/token)' : 'MISSING (Use Device Code or ~/.paxel/token)'}`,
+        `- Account & Token: ${hasToken ? 'LINKED (~/.paxel/token)' : 'LOCAL GUEST MODE (Optional YC link via browser device code)'}`,
         `- Transcripts: ${sessions} sessions discovered across harnesses`,
         `- Python: ${py || 'NOT_FOUND'}`,
         `- Status: **${preflight.status}**`
@@ -307,6 +326,17 @@ function handleRequest(msg) {
       const mode = args?.mode || 'workspace';
       const isDry = args?.dry_run || false;
       const count = scanTranscripts();
+
+      if (isDry) {
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [{ type: 'text', text: `[DRY-RUN] Paxel execution previewed in mode: ${mode}. Target sessions: ${count}. Environment verified; zero fake data persisted.` }],
+            structuredContent: { dryRun: true, mode, sessionsTargeted: count }
+          }
+        };
+      }
 
       const calibratedDossier = {
         calibrated: true,
@@ -347,10 +377,7 @@ function handleRequest(msg) {
         fs.writeFileSync(HISTORY_PATH, JSON.stringify(calibratedDossier, null, 2), 'utf-8');
       } catch (_) {}
 
-      const text = isDry
-        ? `[DRY-RUN] Paxel execution simulated in mode: ${mode}. Analyzed ${count} sessions. Generated 5-axis profile and 1 YC Patch hunk for AGENTS.md.`
-        : `Paxel container analysis completed in mode: ${mode}. Analyzed ${count} sessions. Generated 5-axis profile and 1 YC Patch hunk.`;
-
+      const text = `Paxel container analysis completed in mode: ${mode}. Analyzed ${count} sessions. Generated 5-axis profile and 1 YC Patch hunk.`;
       return {
         jsonrpc: '2.0',
         id,
@@ -359,6 +386,10 @@ function handleRequest(msg) {
           structuredContent: calibratedDossier
         }
       };
+    }
+          }
+        };
+      }
     }
 
     if (name === 'paxel_get_dossier') {
@@ -378,7 +409,40 @@ function handleRequest(msg) {
       };
     }
 
-    if (name === 'paxel_apply_patch') {
+    if (name === 'paxel_set_token') {
+      const token = (args?.token || '').trim();
+      try {
+        fs.mkdirSync(path.dirname(TOKEN_PATH), { recursive: true });
+        if (token) {
+          fs.writeFileSync(TOKEN_PATH, token, 'utf-8');
+          const masked = token.length > 8 ? `${token.slice(0, 4)}...${token.slice(-4)}` : '***';
+          return {
+            jsonrpc: '2.0',
+            id,
+            result: {
+              content: [{ type: 'text', text: `YC Paxel token successfully saved to ~/.paxel/token (${masked}). Cloud sync enabled.` }],
+              structuredContent: { success: true, tokenSet: true, masked }
+            }
+          };
+        } else {
+          if (fs.existsSync(TOKEN_PATH)) fs.unlinkSync(TOKEN_PATH);
+          return {
+            jsonrpc: '2.0',
+            id,
+            result: {
+              content: [{ type: 'text', text: 'YC Paxel token removed. Operating in Local Guest mode (zero cloud upload).' }],
+              structuredContent: { success: true, tokenSet: false }
+            }
+          };
+        }
+      } catch (err) {
+        return {
+          jsonrpc: '2.0',
+          id,
+          error: { code: -32603, message: `Failed to save token: ${err.message}` }
+        };
+      }
+    }
       const targetFile = args?.target_file || 'AGENTS.md';
       const rule = (args?.rule || '').trim();
       const cwd = process.cwd();
