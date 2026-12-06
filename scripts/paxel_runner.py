@@ -26,10 +26,12 @@ import argparse
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
 import time
+import webbrowser
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
@@ -453,6 +455,53 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def stream_paxel_execution(bash_bin: str, bash_cmd: str, workspace: Path) -> int:
+    """Execute Paxel in bash, stream stdout in real-time, detect YC device code, and auto-open browser."""
+    print(f"Launching YC Paxel in {workspace} via {bash_bin} ...\n")
+    auth_opened = False
+    auth_regex = re.compile(r"https://paxel\.ycombinator\.com/auth/cli\?code=([A-Z0-9]+)")
+
+    try:
+        proc = subprocess.Popen(
+            [bash_bin, "-c", bash_cmd],
+            cwd=str(workspace),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            bufsize=1,
+            encoding="utf-8",
+            errors="replace",
+        )
+        if proc.stdout:
+            for line in proc.stdout:
+                sys.stdout.write(line)
+                sys.stdout.flush()
+
+                if not auth_opened:
+                    m = auth_regex.search(line)
+                    if m:
+                        auth_opened = True
+                        auth_url = m.group(0)
+                        code = m.group(1)
+                        print("\n" + "=" * 80)
+                        print("  ⚡ ACTION REQUIRED: YC PAXEL DEVICE SIGN-IN DETECTED")
+                        print("=" * 80)
+                        print(f"  Device Code : {code}")
+                        print(f"  Auth URL    : {auth_url}")
+                        print("  Opening URL in your default OS browser now...")
+                        print("=" * 80 + "\n")
+                        try:
+                            webbrowser.open(auth_url)
+                        except Exception as wb_err:
+                            print(f"  (Could not auto-open browser: {wb_err}. Please open URL manually.)")
+
+        proc.wait()
+        return proc.returncode or 0
+    except Exception as e:
+        print(f"Execution error: {e}", file=sys.stderr)
+        return 1
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     try:
         args = parse_args(argv if argv is not None else sys.argv[1:])
@@ -513,10 +562,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 1
 
         bash_bin = report["bash_path"]
-        print(f"Launching YC Paxel ({args.mode}) in {workspace} via {bash_bin} ...")
-        print("Watch for the YC / Startup School device sign-in URL and code below.\n")
-        proc = subprocess.run([bash_bin, "-c", bash_cmd], cwd=str(workspace), check=False)
-        return 0 if proc.returncode == 0 else 1
+        return stream_paxel_execution(bash_bin, bash_cmd, workspace)
 
     except KeyboardInterrupt:
         print("\nERROR: Paxel run interrupted by user.", file=sys.stderr)
