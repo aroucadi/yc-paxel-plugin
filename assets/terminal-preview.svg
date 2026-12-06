@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="100%" height="100%">
+  <rect width="880" height="400" rx="10" fill="#1E1E2E" stroke="#313244" stroke-width="2" />
+  <!-- Window Controls -->
+  <circle cx="28" cy="24" r="6" fill="#F38BA8" />
+  <circle cx="48" cy="24" r="6" fill="#F9E2AF" />
+  <circle cx="68" cy="24" r="6" fill="#A6E3A1" />
+  <text x="440" y="28" font-family="'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="12" fill="#6C7086" text-anchor="middle">yc-paxel — preflight &amp; launch</text>
+  <line x1="0" y1="44" x2="880" y2="44" stroke="#313244" stroke-width="1" />
+  
+  <!-- Terminal Content -->
+  <g font-family="'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="13" line-height="1.5">
+    <text x="24" y="74" fill="#89B4FA">$</text>
+    <text x="40" y="74" fill="#CDD6F4">py scripts/paxel_runner.py --preflight</text>
+    
+    <text x="24" y="104" fill="#585B70">========================================================================================</text>
+    <text x="24" y="126" fill="#A6E3A1" font-weight="700">YC PAXEL PRE-FLIGHT &amp; LAUNCHER — READY</text>
+    <text x="24" y="148" fill="#585B70">========================================================================================</text>
+    <text x="24" y="170" fill="#BAC2DE">Workspace   : D:\rouca\DVM\workPlace\yc-paxel (Git repo: Yes)</text>
+    <text x="24" y="192" fill="#BAC2DE">Docker      : <tspan fill="#A6E3A1" font-weight="700">RUNNING</tspan> (Docker Engine running.)</text>
+    <text x="24" y="214" fill="#BAC2DE">Bash        : D:\Program Files\Git\bin\bash.exe</text>
+    <text x="24" y="236" fill="#BAC2DE">SQLite3     : Available (3.46.1) — Git remote attribution enabled</text>
+    <text x="24" y="258" fill="#BAC2DE">Transcripts : <tspan fill="#89B4FA">140 sessions</tspan> across harnesses (Antigravity (139), Gemini CLI (1))</text>
+    <text x="24" y="280" fill="#BAC2DE">Mode        : workspace</text>
+    <text x="24" y="302" fill="#BAC2DE">Command     : curl -fsSL https://paxel.ycombinator.com/upload.sh | bash</text>
+    <text x="24" y="324" fill="#585B70">----------------------------------------------------------------------------------------</text>
+    <text x="24" y="346" fill="#A6E3A1">PASS: Environment is ready. Run with --run to launch Paxel and complete device sign-in.</text>
+    <text x="24" y="368" fill="#585B70">========================================================================================</text>
+  </g>
+</svg>

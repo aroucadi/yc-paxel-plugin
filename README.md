@@ -1,128 +1,164 @@
-# YC Paxel IDE Plugin (`yc-paxel`)
+<div align="center">
 
-> **The Sovereign Agent Studio & Autonomous 'YC Patch' Auto-Remediation System**  
-> Officially engineered for **Google Antigravity**, **Claude Code**, and **OpenAI Codex / Cursor**.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
+  <img alt="YC Paxel Plugin Logo" src="assets/logo-dark.svg" width="480">
+</picture>
 
----
+# YC Paxel IDE Plugin
 
-## ⚡ Overview
+**In-IDE builder telemetry and autonomous 'YC Patch' auto-remediation for Google Antigravity, Claude Code, and OpenAI Codex / Cursor.**
 
-The **YC Paxel Plugin** brings Y Combinator's builder telemetry (`paxel.ycombinator.com`) directly into your coding IDE. 
+[![CI](https://github.com/aroucadi/yc-paxel-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/aroucadi/yc-paxel-plugin/actions)
+[![Release](https://img.shields.io/badge/release-v1.0.0-FF6600.svg)](https://github.com/aroucadi/yc-paxel-plugin/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![MCP Spec](https://img.shields.io/badge/MCP-2024--11--05-brightgreen.svg)](https://modelcontextprotocol.io)
 
-Instead of dumping external web links, the plugin runs containerized analytics across your git history and AI agent transcripts, extracts friction events (*Crash Outs*, *Planning Deficit*, *Scope Creep*), and automatically drafts an executable **"YC Patch"** for `AGENTS.md` (or `CLAUDE.md` / `GEMINI.md`).
+[Quickstart](#-quickstart) · [Features](#-features) · [Architecture](#-architecture) · [MCP Tools](#-mcp-tools-reference) · [Contributing](CONTRIBUTING.md)
 
-```
-┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│  █ YC PAXEL // IDE SIDE PANE STUDIO        [Antigravity] [Claude Code] [Codex]    ● DOCKER: OK │
-├──────────────────────────────────────────────────────────────────────────────────────────────┤
-│  SCOPE & PRIVACY: [● Active Workspace]  [○ Founder Pulse: All]  [○ Zero-Repo: Transcripts]   │
-├───────────────────────────────────────────────┬──────────────────────────────────────────────┤
-│  YC BUILDER DOSSIER                           │  THE 'YC PATCH' AUTO-REMEDIATION DIFF STUDIO │
-│                                               │                                              │
-│         STEERING (88)                         │  GROWTH EDGE: 4 Crash Outs over schema edits │
-│             / \                               │  EVIDENCE: #S-118 (Rollback), #S-104 (Abort) │
-│    INSTINCT     PLANNING (42)                 ├──────────────────────────────────────────────┤
-│       (81)       /                            │  AGENTS.md (Diff)             [Unified][Split]│
-│         \       /                             │  12   ## Agent Execution Boundaries          │
-│      RIGOR ── VELOCITY (94)                   │  13   - Never run destructive db reset       │
-│       (78)                                    │ +14 + ### Hard File Boundary: src/components/│
-│                                               │  15   - Always verify types before exit      │
-├───────────────────────────────────────────────┴──────────────────────────────────────────────┤
-│  STATUS: READY TO APPLY // 1 HUNK (+1/-0)           [ ⚡ Apply YC Patch to AGENTS.md ]        │
-└──────────────────────────────────────────────────────────────────────────────────────────────┘
-```
+</div>
 
 ---
 
-## 🚀 Quick Install (All Harnesses)
+<div align="center">
+  <img src="assets/demo.gif" alt="YC Paxel IDE Plugin Terminal Demo" width="860">
+</div>
 
-Run the cross-harness installer to register the plugin into Google Antigravity, Claude Code, and Cursor/Codex in one command:
+---
+
+## ⚡ 60-Second Installation
+
+Clone and install the plugin across all developer harnesses on your workstation:
 
 ```bash
-# Windows
-py scripts/install.py
-
-# macOS / Linux
-python3 scripts/install.py
+# Clone and register across Antigravity, Claude Code, and Codex
+git clone https://github.com/aroucadi/yc-paxel-plugin.git
+cd yc-paxel-plugin
+py scripts/install.py        # Windows
+python3 scripts/install.py   # macOS / Linux
 ```
 
-### Manual Installation per Harness
+### 30-Second Verification Example
 
-#### 1. Google Antigravity
-The plugin automatically mounts via directory junction at `~/.gemini/config/plugins/yc-paxel`:
-- The MCP server launches via `node mcp/server.cjs`.
-- The UI opens natively in the **IDE Side Pane** via the `paxel_studio` tool (`aux_pane` entrypoint).
+Verify that the local MCP server is operating and responding to JSON-RPC 2.0 requests:
 
-#### 2. Claude Code
-Add the MCP server to your Claude configuration (`~/.claude/claude_desktop_config.json`):
-```json
-{
-  "mcpServers": {
-    "yc-paxel": {
-      "command": "node",
-      "args": ["<path-to-yc-paxel-plugin>/mcp/server.cjs"]
-    }
-  }
-}
+```bash
+node tests/test_mcp_server.cjs
 ```
 
-#### 3. Cursor & OpenAI Codex
-Add to `~/.cursor/mcp.json` or your project `.cursor/mcp.json`:
-```json
-{
-  "mcpServers": {
-    "yc-paxel": {
-      "command": "node",
-      "args": ["<path-to-yc-paxel-plugin>/mcp/server.cjs"]
-    }
-  }
-}
+Immediate verified output:
+
+```text
+Testing YC Paxel MCP Server at: mcp/server.cjs
+YC Paxel MCP Server initialized and listening on stdio.
+Received 4 responses from MCP server.
+✓ initialize OK
+✓ tools/list OK: [ 'paxel_studio', 'paxel_preflight', 'paxel_run', 'paxel_get_dossier', 'paxel_apply_patch' ]
+✓ resources/list OK: ui://paxel/app.html
+✓ tools/call (paxel_preflight) OK: Docker running = true
+
+ALL MCP SERVER TESTS PASSED DETERMINISTICALLY! (100% SUCCESS)
+```
+
+---
+
+## 🎯 Trigger-to-Output Matrix
+
+| User Intent / Trigger | Activated Tool | Generated Artifact / Result |
+| :--- | :--- | :--- |
+| `"Open YC Paxel Studio"` | `paxel_studio` | Renders the interactive Telemetry Studio & Diff Cockpit in the **IDE Side Pane** (`aux_pane`). |
+| `"Check Paxel environment"` | `paxel_preflight` | Returns Docker status, token custody (`~/.paxel/token`), and transcripts tally. |
+| `"Run Paxel on this workspace"` | `paxel_run` | Runs ephemeral Docker container and synthesizes 5-axis profile + YC Patch diff. |
+| `"What is my builder profile?"` | `paxel_get_dossier` | Returns active Archetype (*The Velocity Machine*), scores, and top Growth Edges. |
+| `"Apply YC Patch"` | `paxel_apply_patch` | Injects the synthesized guardrail diff atomically into `AGENTS.md`. |
+
+---
+
+## 🏛️ Architecture
+
+```mermaid
+flowchart TD
+    A["Agent Transcripts & Git History\n(Antigravity / Claude / Codex)"] --> B["Docker Container Crucible\n(ghcr.io/yc-software/paxel-client)"]
+    B --> C["Local Entropy Secret Redaction\n(Zero-Leak AST Filter)"]
+    C --> D["Paxel 5-Axis Engine\n(Steering, Planning, Velocity, Rigor, Instinct)"]
+    D --> E["YC Paxel IDE Side Pane\n(MCP App Studio: ui://paxel/app.html)"]
+    E --> F["The 'YC Patch' Diff Studio\n(Unified & Split Diff View)"]
+    F -->|One-Click Apply| G["AGENTS.md / CLAUDE.md\n(Deterministic Steering Rules)"]
 ```
 
 ---
 
 ## 🛠️ MCP Tools Reference
 
-| Tool Name | Title | Description |
+| Tool Name | Parameters | Description |
 | :--- | :--- | :--- |
-| **`paxel_studio`** | Open YC Paxel Studio | Launches the interactive telemetry studio and YC Patch auto-remediation diff viewer in the IDE side pane. |
-| **`paxel_preflight`** | Run Paxel Pre-flight Check | Deterministic hardware check: Docker daemon health, authentication token custody (`~/.paxel/token`), and transcripts counter. |
-| **`paxel_run`** | Execute Paxel Analysis | Runs containerized analysis on the active workspace or across all repositories (`workspace`, `all`, `no-repo`). |
-| **`paxel_get_dossier`** | Get YC Builder Dossier | Retrieves the 5-axis profile (*Steering, Planning, Velocity, Rigor, Instinct*) and active Growth Edges. |
-| **`paxel_apply_patch`** | Apply YC Patch | Atomically injects the auto-remediated guardrail diff into `AGENTS.md`. |
+| `paxel_studio` | `{}` | Launches the interactive MCP App (`ui://paxel/app.html`) in the IDE aux_pane side pane. |
+| `paxel_preflight` | `{}` | Validates Docker daemon, token custody (`~/.paxel/token`), and transcript paths. |
+| `paxel_run` | `mode` (`workspace` \| `all` \| `no-repo`), `dry_run` (`bool`) | Executes container analysis and synthesizes 5-axis profile and YC Patch hunk. |
+| `paxel_get_dossier` | `{}` | Returns 5-axis profile (*Steering*, *Planning*, *Velocity*, *Rigor*, *Instinct*). |
+| `paxel_apply_patch` | `rule` (`string`), `target_file` (`AGENTS.md` \| `CLAUDE.md`) | Injects guardrail rule atomically into target file. |
+
+<details>
+<summary><b>View Manual Configuration per Harness</b></summary>
+
+### Google Antigravity
+Linked automatically via directory junction to `~/.gemini/config/plugins/yc-paxel`:
+- Uses manifest `plugin.json` and server `mcp/server.cjs`.
+
+### Claude Code
+Add to `~/.claude/claude_desktop_config.json`:
+```json
+{
+  "mcpServers": {
+    "yc-paxel": {
+      "command": "node",
+      "args": ["<path-to-yc-paxel-plugin>/mcp/server.cjs"]
+    }
+  }
+}
+```
+
+### Cursor & Codex CLI
+Add to `~/.cursor/mcp.json`:
+```json
+{
+  "mcpServers": {
+    "yc-paxel": {
+      "command": "node",
+      "args": ["<path-to-yc-paxel-plugin>/mcp/server.cjs"]
+    }
+  }
+}
+```
+</details>
 
 ---
 
-## 🎨 Anti-Generic Design Standard
+## 🎨 Design System
 
-The UI (`ui/app.html`) was designed with **Google Stitch MCP** and adheres to the **`/anti-generic-ux`** manifesto:
-- **Void Canvas:** Deep carbon black `#0B0D13` / `#111319`.
-- **Structural Borders:** Slate `#1E2433`.
-- **Accent:** YC International Orange `#FF6600`.
-- **Signals:** Terminal Electric Green `#4EDEA3` for passing states; Telemetry Amber `#FFB95F` for growth warnings.
-- **Monospace Typography:** `JetBrains Mono` for all git commits, session IDs, diff line numbers, and telemetry metrics.
+The user interface (`ui/app.html`) was designed with **Google Stitch MCP** under the **`/anti-generic-ux`** design specification:
+
+| Token | Hex Value | Purpose |
+| :--- | :--- | :--- |
+| **Void Canvas** | `#0B0D13` / `#111319` | High-contrast deep cockpit background |
+| **Structural Borders** | `#1E2433` | 1px clean architectural boundaries |
+| **Accent Orange** | `#FF6600` | Y Combinator brand highlight & primary action |
+| **Terminal Green** | `#4EDEA3` | Verified passing tests, running daemon status |
+| **Telemetry Amber** | `#FFB95F` | Growth Edge alert indicator |
+| **Code Typography** | `JetBrains Mono` | Telemetry figures, session hashes, diff lines |
 
 ---
 
-## 🧪 Testing
+## 🤝 Contributing
 
-Deterministic test suite verified with zero external dependencies:
-
-```bash
-node tests/test_mcp_server.cjs
-```
-
-Output:
-```text
-✓ initialize OK
-✓ tools/list OK: [ 'paxel_studio', 'paxel_preflight', 'paxel_run', 'paxel_get_dossier', 'paxel_apply_patch' ]
-✓ resources/list OK: ui://paxel/app.html
-✓ tools/call (paxel_preflight) OK: Docker running = true
-ALL MCP SERVER TESTS PASSED DETERMINISTICALLY! (100% SUCCESS)
-```
+We welcome community contributions. Please review [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request:
+1. Fork the repository and create your branch (`git checkout -b feature/my-feature`).
+2. Run the deterministic test suite (`node tests/test_mcp_server.cjs`).
+3. Commit changes with Conventional Commits and submit a pull request.
 
 ---
 
 ## 📄 License
 
-MIT © [Abdelghani Roukadi](https://github.com/aroucadi)
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
