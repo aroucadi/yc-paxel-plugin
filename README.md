@@ -19,6 +19,9 @@
 
 </div>
 
+> [!NOTE]
+> **Core Engine & Skill:** Powered by the companion open-source [**`yc-paxel`**](https://github.com/aroucadi/yc-paxel) Open Agent Skill.
+
 ---
 
 <div align="center">
