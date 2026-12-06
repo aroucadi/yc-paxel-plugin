@@ -1,0 +1,32 @@
+{
+  "name": "yc-paxel",
+  "displayName": "YC Paxel — Sovereign Agent Studio",
+  "version": "1.0.0",
+  "description": "Y Combinator Paxel builder analytics & autonomous 'YC Patch' auto-remediation studio for Antigravity, Claude Code, and Codex.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the YC Paxel IDE Studio",
+    "Run Paxel analysis on this workspace and synthesize YC Patch",
+    "Inspect Paxel pre-flight environment and Docker health"
+  ],
+  "author": {
+    "name": "Abdelghani Roukadi",
+    "url": "https://github.com/aroucadi"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/aroucadi/yc-paxel",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aroucadi/yc-paxel"
+  },
+  "keywords": [
+    "yc",
+    "ycombinator",
+    "paxel",
+    "telemetry",
+    "agents",
+    "governance",
+    "docker",
+    "patch"
+  ]
+}

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YC PAXEL // IDE SIDE PANE STUDIO</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#e2e2eb",
+            "on-secondary-container": "#00311f",
+            "on-secondary-fixed-variant": "#005236",
+            "on-tertiary": "#472a00",
+            "secondary-fixed": "#6ffbbe",
+            "surface-tint": "#ffb596",
+            "surface-bright": "#373940",
+            "inverse-primary": "#a33e00",
+            "error-container": "#93000a",
+            "secondary-container": "#00a572",
+            "surface-container-highest": "#33343b",
+            "tertiary-fixed": "#ffddb8",
+            "tertiary": "#ffb95f",
+            "tertiary-fixed-dim": "#ffb95f",
+            "primary-container": "#ff6600",
+            "outline": "#aa8a7d",
+            "on-primary-container": "#561d00",
+            "surface-variant": "#33343b",
+            "surface-container-low": "#191b22",
+            "on-surface": "#e2e2eb",
+            "primary-fixed-dim": "#ffb596",
+            "on-secondary-fixed": "#002113",
+            "inverse-on-surface": "#2e3037",
+            "on-primary-fixed": "#360f00",
+            "primary": "#ffb596",
+            "on-tertiary-container": "#452900",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary": "#003824",
+            "surface-container": "#1e1f26",
+            "primary-fixed": "#ffdbcd",
+            "on-primary": "#581e00",
+            "outline-variant": "#5a4136",
+            "surface": "#111319",
+            "tertiary-container": "#d28600",
+            "background": "#111319",
+            "on-error": "#690005",
+            "on-background": "#e2e2eb",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-container-lowest": "#0c0e14",
+            "on-primary-fixed-variant": "#7c2e00",
+            "on-error-container": "#ffdad6",
+            "on-surface-variant": "#e3bfb1",
+            "error": "#ffb4ab",
+            "surface-dim": "#111319",
+            "secondary-fixed-dim": "#4edea3",
+            "surface-container-high": "#282a30",
+            "secondary": "#4edea3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "0.5rem",
+            "space-xl": "1.5rem",
+            "space-lg": "1rem",
+            "margin": "0.75rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem"
+          },
+          "fontFamily": {
+            "code-diff": ["JetBrains Mono"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-lg": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "code-diff": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-lg": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 16px;
+      line-height: 1;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .animate-pulse-dot {
+      animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0e14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #282a30;
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff6600;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- 1. TOP COCKPIT TELEMETRY BAR -->
+<header class="sticky top-0 z-30 bg-surface-container-low dark:bg-surface-container-low w-full">
+<!-- TopNavBar Shared Component -->
+<div class="flex justify-between items-center w-full px-margin py-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-2 h-4 bg-primary-container rounded-DEFAULT shrink-0"></div>
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface dark:text-on-surface tracking-tight truncate">YC PAXEL</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline-block">// IDE SIDE PANE STUDIO</span>
+</div>
+<!-- Trailing Icon Actions from Shared Component -->
+<div class="flex items-center gap-space-xs">
+<button class="p-1.5 rounded-lg text-primary-container dark:text-primary-container font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-colors duration-150" title="Daemon Node" type="button">
+<span class="material-symbols-outlined">dns</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-colors duration-150" title="Token Custody" type="button">
+<span class="material-symbols-outlined">key</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-colors duration-150" title="Telemetry Radar" type="button">
+<span class="material-symbols-outlined">radar</span>
+</button>
+</div>
+</div>
+<!-- Docked Agent Selector & Live Telemetry Strip -->
+<div class="px-margin pb-space-sm flex flex-wrap items-center justify-between gap-space-sm">
+<!-- Docked Agent Selector Pills -->
+<div aria-label="Docked Coding Agent" class="flex items-center gap-space-xs bg-surface-container-lowest p-0.5 rounded-lg border border-outline-variant/40" role="tablist">
+<button class="agent-pill px-2 py-1 rounded-DEFAULT font-label-sm text-label-sm bg-primary-container text-on-primary-fixed font-semibold transition-colors duration-150" data-agent="Antigravity" type="button">
+          Antigravity
+        </button>
+<button class="agent-pill px-2 py-1 rounded-DEFAULT font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150" data-agent="Claude Code" type="button">
+          Claude Code
+        </button>
+<button class="agent-pill px-2 py-1 rounded-DEFAULT font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150" data-agent="Codex" type="button">
+          Codex
+        </button>
+</div>
+<!-- Telemetry Badges -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-surface-container border border-outline-variant/40 font-label-sm text-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse-dot shrink-0"></span>
+<span>Docker: RUNNING v29.0.1</span>
+<span class="text-on-surface-variant hidden md:inline">(macOS/Linux/Win)</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-surface-container border border-outline-variant/40 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary" style="font-size: 13px;">key</span>
+<span>Token: SAVED yk_789...</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-surface-container border border-outline-variant/40 font-label-sm text-label-sm text-primary">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 13px;">radar</span>
+<span>140 Sessions Discovered</span>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN COCKPIT WORKSPACE -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto p-margin flex flex-col gap-gutter">
+<!-- 2. SCOPE & PRIVACY SWITCHER -->
+<section aria-label="Scope and Privacy Switcher" class="bg-surface-container-low border border-outline-variant/40 rounded-lg p-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">SCOPE &amp; PRIVACY SWITCHER</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary" id="scope-status-readout">MODE: WORKSPACE_SCOPED</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Switch 1: Active Workspace -->
+<button aria-pressed="true" class="tactile-switch group flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest border border-primary-container transition-colors duration-150 text-left" data-switch="workspace" type="button">
+<div class="min-w-0 pr-2">
+<div class="font-body-sm text-body-sm font-medium text-on-surface truncate">Active Workspace</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">./yc-paxel-core (HEAD)</div>
+</div>
+<div class="switch-track w-9 h-5 rounded-full bg-primary-container p-0.5 flex items-center justify-end transition-all duration-150 shrink-0">
+<div class="w-4 h-4 rounded-full bg-on-primary-fixed"></div>
+</div>
+</button>
+<!-- Switch 2: Founder Pulse: All Repos -->
+<button aria-pressed="false" class="tactile-switch group flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant/40 hover:border-primary-container/60 transition-colors duration-150 text-left" data-switch="all-repos" type="button">
+<div class="min-w-0 pr-2">
+<div class="font-body-sm text-body-sm font-medium text-on-surface truncate">Founder Pulse: All Repos</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Cross-repo telemetry</div>
+</div>
+<div class="switch-track w-9 h-5 rounded-full bg-surface-container-high p-0.5 flex items-center justify-start transition-all duration-150 shrink-0">
+<div class="w-4 h-4 rounded-full bg-on-surface-variant"></div>
+</div>
+</button>
+<!-- Switch 3: Zero-Repo: Transcripts Only / Strict Privacy -->
+<button aria-pressed="false" class="tactile-switch group flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant/40 hover:border-primary-container/60 transition-colors duration-150 text-left" data-switch="strict-privacy" type="button">
+<div class="min-w-0 pr-2">
+<div class="font-body-sm text-body-sm font-medium text-on-surface truncate">Zero-Repo: Transcripts Only / Strict Privacy</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Local AST redaction</div>
+</div>
+<div class="switch-track w-9 h-5 rounded-full bg-surface-container-high p-0.5 flex items-center justify-start transition-all duration-150 shrink-0">
+<div class="w-4 h-4 rounded-full bg-on-surface-variant"></div>
+</div>
+</button>
+</div>
+</section>
+<!-- BENTO / FLUID STUDIO GRID: DOSSIER + YC PATCH STUDIO -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-stretch">
+<!-- 3. YC BUILDER PROFILE DOSSIER -->
+<section aria-label="YC Builder Profile Dossier" class="lg:col-span-5 bg-surface-container-low border border-outline-variant/40 rounded-lg p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">YC Builder Profile Dossier</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">5-AXIS TELEMETRY // 140 SESSIONS</p>
+</div>
+<span class="inline-flex items-center px-2 py-1 rounded-lg bg-primary-container text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+            ARCHETYPE: THE VELOCITY MACHINE
+          </span>
+</div>
+<!-- 5-Axis SVG Radar Chart -->
+<div class="flex items-center justify-center py-space-xs">
+<svg aria-label="5-Axis Telemetry Radar Chart: Steering 88, Planning 42, Velocity 94, Rigor 78, Product Instinct 81" class="w-full max-w-[320px] h-auto" role="img" viewbox="0 0 320 270">
+<!-- Concentric Pentagon Gridlines -->
+<polygon fill="none" points="160,35 255,104 219,216 101,216 65,104" stroke="#1E2433" stroke-width="1"></polygon>
+<polygon fill="none" points="160,55 236,110 207,200 113,200 84,110" stroke="#1E2433" stroke-width="1"></polygon>
+<polygon fill="none" points="160,75 217,117 195,184 125,184 103,117" stroke="#1E2433" stroke-width="1"></polygon>
+<polygon fill="none" points="160,95 198,123 184,168 136,168 122,123" stroke="#1E2433" stroke-width="1"></polygon>
+<polygon fill="none" points="160,115 179,129 172,152 148,152 141,129" stroke="#1E2433" stroke-width="1"></polygon>
+<!-- Axis Spokes -->
+<line stroke="#1E2433" stroke-width="1" x1="160" x2="160" y1="135" y2="35"></line>
+<line stroke="#1E2433" stroke-width="1" x1="160" x2="255" y1="135" y2="104"></line>
+<line stroke="#1E2433" stroke-width="1" x1="160" x2="219" y1="135" y2="216"></line>
+<line stroke="#1E2433" stroke-width="1" x1="160" x2="101" y1="135" y2="216"></line>
+<line stroke="#1E2433" stroke-width="1" x1="160" x2="65" y1="135" y2="104"></line>
+<!-- Data Polygon: Steering 88, Planning 42, Velocity 94, Rigor 78, Product Instinct 81 -->
+<polygon fill="#FF6600" fill-opacity="0.22" points="160,47 200,122 215,211 114,198 83,110" stroke="#FF6600" stroke-width="2"></polygon>
+<!-- Data Vertices -->
+<circle cx="160" cy="47" fill="#FF6600" r="3.5"></circle>
+<circle cx="200" cy="122" fill="#FF6600" r="3.5"></circle>
+<circle cx="215" cy="211" fill="#FF6600" r="3.5"></circle>
+<circle cx="114" cy="198" fill="#FF6600" r="3.5"></circle>
+<circle cx="83" cy="110" fill="#FF6600" r="3.5"></circle>
+<!-- JetBrains Mono Axis Labels -->
+<text fill="#e2e2eb" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" text-anchor="middle" x="160" y="22">STEERING: 88</text>
+<text fill="#e2e2eb" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" text-anchor="start" x="262" y="102">PLANNING: 42</text>
+<text fill="#FF6600" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" text-anchor="start" x="224" y="234">VELOCITY: 94</text>
+<text fill="#e2e2eb" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" text-anchor="end" x="96" y="234">RIGOR: 78</text>
+<text fill="#e2e2eb" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" text-anchor="end" x="58" y="102">INSTINCT: 81</text>
+</svg>
+</div>
+<!-- Compact Axis Readout Strip -->
+<div class="grid grid-cols-5 gap-1 pt-space-xs border-t border-outline-variant/30">
+<div class="bg-surface-container-lowest p-1.5 rounded-DEFAULT text-center">
+<div class="font-label-sm text-label-sm text-on-surface-variant">STR</div>
+<div class="font-label-md text-label-md text-on-surface">88</div>
+</div>
+<div class="bg-surface-container-lowest p-1.5 rounded-DEFAULT text-center">
+<div class="font-label-sm text-label-sm text-tertiary">PLN</div>
+<div class="font-label-md text-label-md text-tertiary">42</div>
+</div>
+<div class="bg-surface-container-lowest p-1.5 rounded-DEFAULT text-center border border-primary-container/50">
+<div class="font-label-sm text-label-sm text-primary-container">VEL</div>
+<div class="font-label-md text-label-md text-primary-container">94</div>
+</div>
+<div class="bg-surface-container-lowest p-1.5 rounded-DEFAULT text-center">
+<div class="font-label-sm text-label-sm text-on-surface-variant">RIG</div>
+<div class="font-label-md text-label-md text-on-surface">78</div>
+</div>
+<div class="bg-surface-container-lowest p-1.5 rounded-DEFAULT text-center">
+<div class="font-label-sm text-label-sm text-on-surface-variant">PRD</div>
+<div class="font-label-md text-label-md text-on-surface">81</div>
+</div>
+</div>
+</section>
+<!-- 4. THE 'YC PATCH' AUTO-REMEDIATION DIFF STUDIO -->
+<section aria-label="YC Patch Auto-Remediation Diff Studio" class="lg:col-span-7 bg-surface-container-low border border-outline-variant/40 rounded-lg p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">The 'YC Patch' Auto-Remediation Diff Studio</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">TARGET: AGENTS.md // SYNTHESIZED GUARDRAIL</p>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-error-container/40 border border-error/40 font-label-sm text-label-sm text-error">
+            SEVERITY: HIGH
+          </span>
+</div>
+<!-- Side-by-Side IDE Patch Card -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter flex-1">
+<!-- Left Diagnosis Panel -->
+<div class="md:col-span-5 bg-surface-container-lowest border border-outline-variant/40 rounded-lg p-space-sm flex flex-col justify-between gap-space-sm">
+<div class="space-y-space-xs">
+<div class="font-label-sm text-label-sm text-primary-container uppercase">DETECTED PAXEL GROWTH EDGE</div>
+<p class="font-body-md text-body-md font-medium text-on-surface">
+                Growth Edge: 4 Crash Outs over unrequested schema edits
+              </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Agent repeatedly modified <span class="font-code-diff text-code-diff text-on-surface">prisma/schema.prisma</span> during UI-only tasks, triggering migration rollbacks.
+              </p>
+</div>
+<div class="space-y-1 pt-space-xs border-t border-outline-variant/30">
+<div class="font-label-sm text-label-sm text-on-surface-variant">SESSION EVIDENCE</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface bg-surface-container px-2 py-1 rounded-DEFAULT">
+<span>#S-118 • 14m ago</span>
+<span class="text-error">ROLLBACK</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface bg-surface-container px-2 py-1 rounded-DEFAULT">
+<span>#S-104 • 2h ago</span>
+<span class="text-error">ABORTED</span>
+</div>
+</div>
+</div>
+<!-- Right Real-time Synthesized Code Diff Viewer -->
+<div class="md:col-span-7 bg-surface-container-lowest border border-outline-variant/40 rounded-lg flex flex-col overflow-hidden">
+<!-- Diff Inspection Controls -->
+<div class="flex items-center justify-between px-space-sm py-1.5 bg-surface-container border-b border-outline-variant/40">
+<span class="font-label-md text-label-md text-on-surface">AGENTS.md</span>
+<div class="flex items-center gap-1">
+<button class="diff-mode-btn px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-label-sm bg-surface-container-highest text-on-surface" data-diff-mode="unified" type="button">Unified</button>
+<button class="diff-mode-btn px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" data-diff-mode="split" type="button">Split</button>
+<button class="px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" id="copy-diff-btn" type="button">Copy</button>
+<button class="diff-mode-btn px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" data-diff-mode="raw" type="button">Raw</button>
+</div>
+</div>
+<!-- Code Diff Body -->
+<div class="p-space-xs font-code-diff text-code-diff overflow-x-auto flex-1" id="diff-viewer-body">
+<div class="flex">
+<span class="w-7 select-none text-on-surface-variant/50 text-right pr-2">12</span>
+<span class="text-on-surface-variant">## Agent Execution Boundaries</span>
+</div>
+<div class="flex">
+<span class="w-7 select-none text-on-surface-variant/50 text-right pr-2">13</span>
+<span class="text-on-surface-variant">- Never run destructive db reset</span>
+</div>
+<div class="flex bg-secondary/15 border-l-2 border-secondary">
+<span class="w-7 select-none text-secondary text-right pr-2">14</span>
+<span class="text-secondary font-medium">+ ### Hard File Boundary: modifications strictly confined to src/components/</span>
+</div>
+<div class="flex">
+<span class="w-7 select-none text-on-surface-variant/50 text-right pr-2">15</span>
+<span class="text-on-surface-variant">- Always verify types before exit</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tactile Action Footer -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs border-t border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="patch-status-text">READY TO APPLY // 1 HUNK (+1/-0)</span>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-fixed font-body-md text-body-md font-medium hover:opacity-90 active:scale-95 transition-all duration-150 inline-flex items-center gap-1.5" id="apply-patch-btn" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">bolt</span>
+<span>Apply YC Patch to AGENTS.md</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<script>
+    // Agent selector pills
+    document.querySelectorAll('.agent-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.agent-pill').forEach(p => {
+          p.classList.remove('bg-primary-container', 'text-on-primary-fixed', 'font-semibold');
+          p.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary-fixed', 'font-semibold');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Tactile scope & privacy switches
+    const scopeReadout = document.getElementById('scope-status-readout');
+    document.querySelectorAll('.tactile-switch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        const isPressed = sw.getAttribute('aria-pressed') === 'true';
+        const nextState = !isPressed;
+        sw.setAttribute('aria-pressed', String(nextState));
+
+        const track = sw.querySelector('.switch-track');
+        const knob = track.firstElementChild;
+
+        if (nextState) {
+          sw.classList.remove('border-outline-variant/40');
+          sw.classList.add('border-primary-container');
+          track.classList.remove('bg-surface-container-high', 'justify-start');
+          track.classList.add('bg-primary-container', 'justify-end');
+          knob.classList.remove('bg-on-surface-variant');
+          knob.classList.add('bg-on-primary-fixed');
+        } else {
+          sw.classList.remove('border-primary-container');
+          sw.classList.add('border-outline-variant/40');
+          track.classList.remove('bg-primary-container', 'justify-end');
+          track.classList.add('bg-surface-container-high', 'justify-start');
+          knob.classList.remove('bg-on-primary-fixed');
+          knob.classList.add('bg-on-surface-variant');
+        }
+
+        const activeCount = document.querySelectorAll('.tactile-switch[aria-pressed="true"]').length;
+        scopeReadout.textContent = `ACTIVE_FILTERS: ${activeCount}/3`;
+      });
+    });
+
+    // Diff mode buttons
+    document.querySelectorAll('.diff-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.diff-mode-btn').forEach(b => {
+          b.classList.remove('bg-surface-container-highest', 'text-on-surface');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-surface-container-highest', 'text-on-surface');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Copy diff
+    const copyBtn = document.getElementById('copy-diff-btn');
+    copyBtn.addEventListener('click', () => {
+      const text = '+ ### Hard File Boundary: modifications strictly confined to src/components/';
+      if (navigator.clipboard) navigator.clipboard.writeText(text);
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+    });
+
+    // Apply YC Patch button
+    const applyBtn = document.getElementById('apply-patch-btn');
+    const patchStatus = document.getElementById('patch-status-text');
+    applyBtn.addEventListener('click', () => {
+      applyBtn.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+      applyBtn.classList.add('bg-secondary', 'text-on-secondary');
+      applyBtn.querySelector('span:last-child').textContent = 'Patch Applied to AGENTS.md';
+      patchStatus.textContent = 'COMMITTED // GUARDRAIL ACTIVE IN WORKSPACE';
+      patchStatus.classList.remove('text-on-surface-variant');
+      patchStatus.classList.add('text-secondary');
+
+      if (isInsideHost) {
+        sendHostRPC('tools/call', {
+          name: 'paxel_apply_patch',
+          arguments: {
+            rule: '+ ### Hard File Boundary: modifications strictly confined to src/components/',
+            target_file: 'AGENTS.md'
+          }
+        });
+      }
+    });
+
+    // --- MCP App Protocol Handshake (SEP-1865) ---
+    const isInsideHost = window.parent && window.parent !== window;
+    let rpcId = 100;
+
+    function sendHostRPC(method, params = {}) {
+      if (!isInsideHost) return;
+      window.parent.postMessage({
+        jsonrpc: '2.0',
+        id: ++rpcId,
+        method: method,
+        params: params
+      }, '*');
+    }
+
+    if (isInsideHost) {
+      // 1. Initialize Handshake
+      sendHostRPC('ui/initialize', {
+        name: 'yc-paxel-studio',
+        version: '1.0.0'
+      });
+      sendHostRPC('ui/notifications/initialized', {});
+
+      // 2. Listen for messages from host
+      window.addEventListener('message', (event) => {
+        const msg = event.data;
+        if (!msg || typeof msg !== 'object') return;
+
+        // Tool result delivered
+        if (msg.method === 'ui/notifications/tool-result' || msg.result?.structuredContent) {
+          const data = msg.params?.result?.structuredContent || msg.result?.structuredContent;
+          if (data && data.axes) {
+            console.log('YC Paxel Studio: Live telemetry received from host:', data);
+          }
+        }
+
+        // Host context changed (theme / styles)
+        if (msg.method === 'ui/notifications/host-context-changed') {
+          if (msg.params?.theme === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        }
+      });
+    }
+  </script>
+</body></html>

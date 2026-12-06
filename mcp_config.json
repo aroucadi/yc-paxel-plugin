@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "yc-paxel": {
+      "command": "node",
+      "args": [
+        "mcp/server.cjs"
+      ]
+    }
+  }
+}
