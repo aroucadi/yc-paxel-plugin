@@ -26,7 +26,7 @@ function findPython() {
 
 function checkDocker() {
   try {
-    const res = spawnSync('docker', ['info', '--format', '{{.ServerVersion}}'], { encoding: 'utf-8', shell: true });
+    const res = spawnSync('docker', ['info', '--format', '{{.ServerVersion}}'], { encoding: 'utf-8', shell: true, timeout: 2500 });
     if (res.status === 0 && res.stdout) {
       return { running: true, version: res.stdout.trim() };
     }
