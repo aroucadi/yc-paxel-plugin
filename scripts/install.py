@@ -28,17 +28,24 @@ HOME = Path.home()
 def link_directory(src: Path, dest: Path) -> bool:
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() or dest.is_symlink():
-        if dest.is_symlink() or (os.name == 'nt' and dest.is_dir()):
+        if dest.is_symlink():
+            dest.unlink()
+        elif dest.is_dir():
             try:
                 dest.rmdir()
             except OSError:
                 shutil.rmtree(dest)
         else:
-            shutil.rmtree(dest)
+            dest.unlink()
 
     if os.name == 'nt':
-        res = subprocess.run(["cmd", "/c", "mklink", "/J", str(dest), str(src)], capture_output=True, text=True)
-        return res.returncode == 0
+        # On Windows, copy as real directory because Go's language server skips reparse points/junctions
+        try:
+            shutil.copytree(src, dest, ignore=shutil.ignore_patterns('.git', 'node_modules', '__pycache__', '*.pyc'))
+            return True
+        except Exception as e:
+            print(f"Error copying to {dest}: {e}")
+            return False
     else:
         try:
             dest.symlink_to(src, target_is_directory=True)
