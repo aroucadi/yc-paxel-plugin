@@ -1,519 +1,1020 @@
 <!DOCTYPE html>
-
-<html class="dark" lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>YC PAXEL // IDE SIDE PANE STUDIO</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-            "inverse-surface": "#e2e2eb",
-            "on-secondary-container": "#00311f",
-            "on-secondary-fixed-variant": "#005236",
-            "on-tertiary": "#472a00",
-            "secondary-fixed": "#6ffbbe",
-            "surface-tint": "#ffb596",
-            "surface-bright": "#373940",
-            "inverse-primary": "#a33e00",
-            "error-container": "#93000a",
-            "secondary-container": "#00a572",
-            "surface-container-highest": "#33343b",
-            "tertiary-fixed": "#ffddb8",
-            "tertiary": "#ffb95f",
-            "tertiary-fixed-dim": "#ffb95f",
-            "primary-container": "#ff6600",
-            "outline": "#aa8a7d",
-            "on-primary-container": "#561d00",
-            "surface-variant": "#33343b",
-            "surface-container-low": "#191b22",
-            "on-surface": "#e2e2eb",
-            "primary-fixed-dim": "#ffb596",
-            "on-secondary-fixed": "#002113",
-            "inverse-on-surface": "#2e3037",
-            "on-primary-fixed": "#360f00",
-            "primary": "#ffb596",
-            "on-tertiary-container": "#452900",
-            "on-tertiary-fixed": "#2a1700",
-            "on-secondary": "#003824",
-            "surface-container": "#1e1f26",
-            "primary-fixed": "#ffdbcd",
-            "on-primary": "#581e00",
-            "outline-variant": "#5a4136",
-            "surface": "#111319",
-            "tertiary-container": "#d28600",
-            "background": "#111319",
-            "on-error": "#690005",
-            "on-background": "#e2e2eb",
-            "on-tertiary-fixed-variant": "#653e00",
-            "surface-container-lowest": "#0c0e14",
-            "on-primary-fixed-variant": "#7c2e00",
-            "on-error-container": "#ffdad6",
-            "on-surface-variant": "#e3bfb1",
-            "error": "#ffb4ab",
-            "surface-dim": "#111319",
-            "secondary-fixed-dim": "#4edea3",
-            "surface-container-high": "#282a30",
-            "secondary": "#4edea3"
-          },
-          "borderRadius": {
-            "DEFAULT": "0.125rem",
-            "lg": "0.25rem",
-            "xl": "0.5rem",
-            "full": "0.75rem"
-          },
-          "spacing": {
-            "space-xs": "0.25rem",
-            "gutter": "0.5rem",
-            "space-xl": "1.5rem",
-            "space-lg": "1rem",
-            "margin": "0.75rem",
-            "space-sm": "0.5rem",
-            "space-md": "0.75rem"
-          },
-          "fontFamily": {
-            "code-diff": ["JetBrains Mono"],
-            "headline-md": ["Inter"],
-            "body-md": ["Inter"],
-            "body-lg": ["Inter"],
-            "headline-sm": ["Inter"],
-            "label-lg": ["JetBrains Mono"],
-            "label-sm": ["JetBrains Mono"],
-            "headline-lg": ["Inter"],
-            "body-sm": ["Inter"],
-            "label-md": ["JetBrains Mono"]
-          },
-          "fontSize": {
-            "code-diff": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
-            "headline-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-            "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
-            "body-lg": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "headline-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
-            "label-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
-            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "500" }],
-            "headline-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
-            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }]
-          }
-        }
-      }
-    }
-  </script>
 <style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
-      font-size: 16px;
-      line-height: 1;
+  :root {
+    --bg-base: #0c0e14;
+    --bg-surface: #111319;
+    --bg-elevated: #191b22;
+    --bg-card: #1e1f26;
+    --border-color: #282a30;
+    --border-subtle: #1e2433;
+    --text-primary: #e2e2eb;
+    --text-secondary: #8a8d9b;
+    --text-muted: #5a5d6b;
+    --yc-orange: #ff6600;
+    --yc-orange-dim: rgba(255, 102, 0, 0.15);
+    --yc-orange-glow: rgba(255, 102, 0, 0.35);
+    --terminal-green: #4edea3;
+    --terminal-green-dim: rgba(78, 222, 163, 0.15);
+    --alert-amber: #ffb95f;
+    --alert-red: #ffb4ab;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", Consolas, Monaco, "Courier New", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header Cockpit */
+  header {
+    background-color: var(--bg-elevated);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 8px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-bar {
+    width: 6px;
+    height: 18px;
+    background-color: var(--yc-orange);
+    border-radius: 2px;
+  }
+
+  .brand-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+  }
+
+  .icon-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .icon-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--text-secondary);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .icon-btn:hover {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+  }
+
+  .header-telemetry {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Agent Selector Pills */
+  .agent-pills {
+    display: inline-flex;
+    background: var(--bg-base);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .agent-pill {
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .agent-pill.active {
+    background: var(--yc-orange);
+    color: #000;
+    font-weight: 700;
+  }
+
+  .agent-pill:hover:not(.active) {
+    color: var(--text-primary);
+    background: var(--bg-card);
+  }
+
+  /* Telemetry Badges */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .badge {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--terminal-green);
+    box-shadow: 0 0 8px var(--terminal-green);
+    animation: pulse 2s infinite ease-in-out;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Scope & Privacy Switcher */
+  .panel {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .panel-title {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .panel-status {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--terminal-green);
+  }
+
+  .switcher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+  }
+
+  .tactile-switch {
+    background: var(--bg-base);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+
+  .tactile-switch:hover {
+    border-color: rgba(255, 102, 0, 0.5);
+  }
+
+  .tactile-switch.active {
+    border-color: var(--yc-orange);
+    background: var(--yc-orange-dim);
+  }
+
+  .switch-info-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .switch-info-desc {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+  }
+
+  .switch-track {
+    width: 34px;
+    height: 18px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .tactile-switch.active .switch-track {
+    background: var(--yc-orange);
+    justify-content: flex-end;
+  }
+
+  .switch-knob {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+    transition: all 0.2s ease;
+  }
+
+  .tactile-switch.active .switch-knob {
+    background: #000;
+  }
+
+  /* Bento Studio Layout */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 960px) {
+    .studio-grid {
+      grid-template-columns: 1fr;
     }
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+  }
+
+  /* Dossier Card */
+  .dossier-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .card-heading {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .card-sub {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+  }
+
+  .archetype-badge {
+    background: var(--yc-orange);
+    color: #000;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* SVG Radar Chart */
+  .radar-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+  }
+
+  .radar-svg {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+  }
+
+  .radar-text {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    fill: var(--text-primary);
+  }
+
+  .radar-text-highlight {
+    fill: var(--yc-orange);
+  }
+
+  /* Axis Readout Strip */
+  .readout-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+  }
+
+  .readout-box {
+    background: var(--bg-base);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 6px;
+    text-align: center;
+    font-family: var(--font-mono);
+  }
+
+  .readout-box.highlight {
+    border-color: var(--yc-orange);
+  }
+
+  .readout-label {
+    font-size: 10px;
+    color: var(--text-secondary);
+  }
+
+  .readout-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .readout-box.highlight .readout-val {
+    color: var(--yc-orange);
+  }
+
+  /* YC Patch Diff Studio */
+  .patch-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .severity-tag {
+    background: rgba(255, 180, 171, 0.1);
+    border: 1px solid rgba(255, 180, 171, 0.3);
+    color: var(--alert-red);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .patch-body-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 12px;
+    flex: 1;
+  }
+
+  @media (max-width: 720px) {
+    .patch-body-grid {
+      grid-template-columns: 1fr;
     }
-    .animate-pulse-dot {
-      animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0c0e14;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #282a30;
-      border-radius: 2px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #ff6600;
-    }
-  </style>
+  }
+
+  /* Left Diagnosis */
+  .diagnosis-panel {
+    background: var(--bg-base);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .diagnosis-title {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--yc-orange);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .diagnosis-lead {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+
+  .diagnosis-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .diagnosis-desc code {
+    background: var(--bg-card);
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+  }
+
+  .evidence-list {
+    border-top: 1px solid var(--border-color);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .evidence-header {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+  }
+
+  .evidence-chip {
+    background: var(--bg-card);
+    border-radius: 4px;
+    padding: 4px 8px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .evidence-status {
+    color: var(--alert-red);
+    font-weight: 600;
+  }
+
+  /* Right Diff Viewer */
+  .diff-viewer {
+    background: var(--bg-base);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .diff-toolbar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .diff-filename {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .diff-modes {
+    display: flex;
+    gap: 4px;
+  }
+
+  .diff-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .diff-btn.active {
+    background: var(--bg-elevated);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .diff-btn:hover:not(.active) {
+    color: var(--text-primary);
+  }
+
+  .diff-content {
+    padding: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-x: auto;
+    flex: 1;
+  }
+
+  .diff-row {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .diff-num {
+    width: 24px;
+    text-align: right;
+    padding-right: 8px;
+    color: var(--text-muted);
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .diff-text {
+    color: var(--text-secondary);
+    white-space: pre;
+  }
+
+  .diff-row.added {
+    background: var(--terminal-green-dim);
+    border-left: 2px solid var(--terminal-green);
+  }
+
+  .diff-row.added .diff-num {
+    color: var(--terminal-green);
+  }
+
+  .diff-row.added .diff-text {
+    color: var(--terminal-green);
+    font-weight: 600;
+  }
+
+  /* Action Footer */
+  .patch-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+  }
+
+  .patch-status {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+  }
+
+  .patch-status.applied {
+    color: var(--terminal-green);
+    font-weight: 600;
+  }
+
+  .apply-btn {
+    background: var(--yc-orange);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .apply-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .apply-btn:active {
+    transform: translateY(0);
+  }
+
+  .apply-btn.applied {
+    background: var(--terminal-green);
+    color: #003824;
+  }
+
+  /* SVG Icons Inline */
+  .icon-svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+    display: inline-block;
+    vertical-align: middle;
+  }
+</style>
 </head>
-<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-fixed">
+<body>
+
 <!-- 1. TOP COCKPIT TELEMETRY BAR -->
-<header class="sticky top-0 z-30 bg-surface-container-low dark:bg-surface-container-low w-full">
-<!-- TopNavBar Shared Component -->
-<div class="flex justify-between items-center w-full px-margin py-space-sm">
-<div class="flex items-center gap-space-sm min-w-0">
-<div class="w-2 h-4 bg-primary-container rounded-DEFAULT shrink-0"></div>
-<span class="font-headline-sm text-headline-sm font-semibold text-on-surface dark:text-on-surface tracking-tight truncate">YC PAXEL</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline-block">// IDE SIDE PANE STUDIO</span>
-</div>
-<!-- Trailing Icon Actions from Shared Component -->
-<div class="flex items-center gap-space-xs">
-<button class="p-1.5 rounded-lg text-primary-container dark:text-primary-container font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-colors duration-150" title="Daemon Node" type="button">
-<span class="material-symbols-outlined">dns</span>
-</button>
-<button class="p-1.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-colors duration-150" title="Token Custody" type="button">
-<span class="material-symbols-outlined">key</span>
-</button>
-<button class="p-1.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-colors duration-150" title="Telemetry Radar" type="button">
-<span class="material-symbols-outlined">radar</span>
-</button>
-</div>
-</div>
-<!-- Docked Agent Selector & Live Telemetry Strip -->
-<div class="px-margin pb-space-sm flex flex-wrap items-center justify-between gap-space-sm">
-<!-- Docked Agent Selector Pills -->
-<div aria-label="Docked Coding Agent" class="flex items-center gap-space-xs bg-surface-container-lowest p-0.5 rounded-lg border border-outline-variant/40" role="tablist">
-<button class="agent-pill px-2 py-1 rounded-DEFAULT font-label-sm text-label-sm bg-primary-container text-on-primary-fixed font-semibold transition-colors duration-150" data-agent="Antigravity" type="button">
-          Antigravity
-        </button>
-<button class="agent-pill px-2 py-1 rounded-DEFAULT font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150" data-agent="Claude Code" type="button">
-          Claude Code
-        </button>
-<button class="agent-pill px-2 py-1 rounded-DEFAULT font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150" data-agent="Codex" type="button">
-          Codex
-        </button>
-</div>
-<!-- Telemetry Badges -->
-<div class="flex flex-wrap items-center gap-space-xs">
-<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-surface-container border border-outline-variant/40 font-label-sm text-label-sm text-on-surface">
-<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse-dot shrink-0"></span>
-<span>Docker: RUNNING v29.0.1</span>
-<span class="text-on-surface-variant hidden md:inline">(macOS/Linux/Win)</span>
-</div>
-<div class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-surface-container border border-outline-variant/40 font-label-sm text-label-sm text-on-surface-variant">
-<span class="material-symbols-outlined text-secondary" style="font-size: 13px;">key</span>
-<span>Token: SAVED yk_789...</span>
-</div>
-<div class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-surface-container border border-outline-variant/40 font-label-sm text-label-sm text-primary">
-<span class="material-symbols-outlined text-primary-container" style="font-size: 13px;">radar</span>
-<span>140 Sessions Discovered</span>
-</div>
-</div>
-</div>
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-bar"></div>
+      <span class="brand-title">YC PAXEL</span>
+      <span class="brand-sub">// IDE SIDE PANE STUDIO</span>
+    </div>
+    <div class="icon-actions">
+      <button class="icon-btn" title="Daemon Node" type="button">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 10h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zm2-7v2h2V6H6zm0 10v2h2v-2H6z"/></svg>
+      </button>
+      <button class="icon-btn" title="Token Custody" type="button">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M7 14A5 5 0 0 1 12 9h9v4h-2v2h-2v2h-2v-2h-3a5 5 0 0 1-7-1zm5-2a3 3 0 1 0-3 3 3 3 0 0 0 3-3z"/></svg>
+      </button>
+      <button class="icon-btn" title="Telemetry Radar" type="button">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-14a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 4a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="header-telemetry">
+    <!-- Docked Agent Selector -->
+    <div class="agent-pills" role="tablist">
+      <button class="agent-pill active" data-agent="Antigravity" type="button">Antigravity</button>
+      <button class="agent-pill" data-agent="Claude Code" type="button">Claude Code</button>
+      <button class="agent-pill" data-agent="Codex" type="button">Codex</button>
+    </div>
+
+    <!-- Telemetry Status Badges -->
+    <div class="badges">
+      <div class="badge">
+        <span class="pulse-dot"></span>
+        <span>Docker: RUNNING v29.0.1 (macOS/Linux/Win)</span>
+      </div>
+      <div class="badge">
+        <svg class="icon-svg" style="fill: var(--terminal-green);" viewBox="0 0 24 24"><path d="M7 14A5 5 0 0 1 12 9h9v4h-2v2h-2v2h-2v-2h-3a5 5 0 0 1-7-1zm5-2a3 3 0 1 0-3 3 3 3 0 0 0 3-3z"/></svg>
+        <span>Token: SAVED yk_789...</span>
+      </div>
+      <div class="badge">
+        <svg class="icon-svg" style="fill: var(--yc-orange);" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-14a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 4a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/></svg>
+        <span>140 Sessions Discovered</span>
+      </div>
+    </div>
+  </div>
 </header>
+
 <!-- MAIN COCKPIT WORKSPACE -->
-<main class="flex-1 w-full max-w-[1440px] mx-auto p-margin flex flex-col gap-gutter">
-<!-- 2. SCOPE & PRIVACY SWITCHER -->
-<section aria-label="Scope and Privacy Switcher" class="bg-surface-container-low border border-outline-variant/40 rounded-lg p-space-md">
-<div class="flex items-center justify-between mb-space-sm">
-<div class="flex items-center gap-space-xs">
-<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">SCOPE &amp; PRIVACY SWITCHER</span>
-</div>
-<span class="font-label-sm text-label-sm text-secondary" id="scope-status-readout">MODE: WORKSPACE_SCOPED</span>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-<!-- Switch 1: Active Workspace -->
-<button aria-pressed="true" class="tactile-switch group flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest border border-primary-container transition-colors duration-150 text-left" data-switch="workspace" type="button">
-<div class="min-w-0 pr-2">
-<div class="font-body-sm text-body-sm font-medium text-on-surface truncate">Active Workspace</div>
-<div class="font-label-sm text-label-sm text-on-surface-variant truncate">./yc-paxel-core (HEAD)</div>
-</div>
-<div class="switch-track w-9 h-5 rounded-full bg-primary-container p-0.5 flex items-center justify-end transition-all duration-150 shrink-0">
-<div class="w-4 h-4 rounded-full bg-on-primary-fixed"></div>
-</div>
-</button>
-<!-- Switch 2: Founder Pulse: All Repos -->
-<button aria-pressed="false" class="tactile-switch group flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant/40 hover:border-primary-container/60 transition-colors duration-150 text-left" data-switch="all-repos" type="button">
-<div class="min-w-0 pr-2">
-<div class="font-body-sm text-body-sm font-medium text-on-surface truncate">Founder Pulse: All Repos</div>
-<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Cross-repo telemetry</div>
-</div>
-<div class="switch-track w-9 h-5 rounded-full bg-surface-container-high p-0.5 flex items-center justify-start transition-all duration-150 shrink-0">
-<div class="w-4 h-4 rounded-full bg-on-surface-variant"></div>
-</div>
-</button>
-<!-- Switch 3: Zero-Repo: Transcripts Only / Strict Privacy -->
-<button aria-pressed="false" class="tactile-switch group flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant/40 hover:border-primary-container/60 transition-colors duration-150 text-left" data-switch="strict-privacy" type="button">
-<div class="min-w-0 pr-2">
-<div class="font-body-sm text-body-sm font-medium text-on-surface truncate">Zero-Repo: Transcripts Only / Strict Privacy</div>
-<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Local AST redaction</div>
-</div>
-<div class="switch-track w-9 h-5 rounded-full bg-surface-container-high p-0.5 flex items-center justify-start transition-all duration-150 shrink-0">
-<div class="w-4 h-4 rounded-full bg-on-surface-variant"></div>
-</div>
-</button>
-</div>
-</section>
-<!-- BENTO / FLUID STUDIO GRID: DOSSIER + YC PATCH STUDIO -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-stretch">
-<!-- 3. YC BUILDER PROFILE DOSSIER -->
-<section aria-label="YC Builder Profile Dossier" class="lg:col-span-5 bg-surface-container-low border border-outline-variant/40 rounded-lg p-space-md flex flex-col justify-between gap-space-md">
-<div class="flex flex-wrap items-center justify-between gap-space-xs">
-<div>
-<h2 class="font-headline-sm text-headline-sm text-on-surface">YC Builder Profile Dossier</h2>
-<p class="font-label-sm text-label-sm text-on-surface-variant">5-AXIS TELEMETRY // 140 SESSIONS</p>
-</div>
-<span class="inline-flex items-center px-2 py-1 rounded-lg bg-primary-container text-on-primary-fixed font-label-sm text-label-sm font-semibold">
-            ARCHETYPE: THE VELOCITY MACHINE
-          </span>
-</div>
-<!-- 5-Axis SVG Radar Chart -->
-<div class="flex items-center justify-center py-space-xs">
-<svg aria-label="5-Axis Telemetry Radar Chart: Steering 88, Planning 42, Velocity 94, Rigor 78, Product Instinct 81" class="w-full max-w-[320px] h-auto" role="img" viewbox="0 0 320 270">
-<!-- Concentric Pentagon Gridlines -->
-<polygon fill="none" points="160,35 255,104 219,216 101,216 65,104" stroke="#1E2433" stroke-width="1"></polygon>
-<polygon fill="none" points="160,55 236,110 207,200 113,200 84,110" stroke="#1E2433" stroke-width="1"></polygon>
-<polygon fill="none" points="160,75 217,117 195,184 125,184 103,117" stroke="#1E2433" stroke-width="1"></polygon>
-<polygon fill="none" points="160,95 198,123 184,168 136,168 122,123" stroke="#1E2433" stroke-width="1"></polygon>
-<polygon fill="none" points="160,115 179,129 172,152 148,152 141,129" stroke="#1E2433" stroke-width="1"></polygon>
-<!-- Axis Spokes -->
-<line stroke="#1E2433" stroke-width="1" x1="160" x2="160" y1="135" y2="35"></line>
-<line stroke="#1E2433" stroke-width="1" x1="160" x2="255" y1="135" y2="104"></line>
-<line stroke="#1E2433" stroke-width="1" x1="160" x2="219" y1="135" y2="216"></line>
-<line stroke="#1E2433" stroke-width="1" x1="160" x2="101" y1="135" y2="216"></line>
-<line stroke="#1E2433" stroke-width="1" x1="160" x2="65" y1="135" y2="104"></line>
-<!-- Data Polygon: Steering 88, Planning 42, Velocity 94, Rigor 78, Product Instinct 81 -->
-<polygon fill="#FF6600" fill-opacity="0.22" points="160,47 200,122 215,211 114,198 83,110" stroke="#FF6600" stroke-width="2"></polygon>
-<!-- Data Vertices -->
-<circle cx="160" cy="47" fill="#FF6600" r="3.5"></circle>
-<circle cx="200" cy="122" fill="#FF6600" r="3.5"></circle>
-<circle cx="215" cy="211" fill="#FF6600" r="3.5"></circle>
-<circle cx="114" cy="198" fill="#FF6600" r="3.5"></circle>
-<circle cx="83" cy="110" fill="#FF6600" r="3.5"></circle>
-<!-- JetBrains Mono Axis Labels -->
-<text fill="#e2e2eb" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" text-anchor="middle" x="160" y="22">STEERING: 88</text>
-<text fill="#e2e2eb" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" text-anchor="start" x="262" y="102">PLANNING: 42</text>
-<text fill="#FF6600" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" text-anchor="start" x="224" y="234">VELOCITY: 94</text>
-<text fill="#e2e2eb" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" text-anchor="end" x="96" y="234">RIGOR: 78</text>
-<text fill="#e2e2eb" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" text-anchor="end" x="58" y="102">INSTINCT: 81</text>
-</svg>
-</div>
-<!-- Compact Axis Readout Strip -->
-<div class="grid grid-cols-5 gap-1 pt-space-xs border-t border-outline-variant/30">
-<div class="bg-surface-container-lowest p-1.5 rounded-DEFAULT text-center">
-<div class="font-label-sm text-label-sm text-on-surface-variant">STR</div>
-<div class="font-label-md text-label-md text-on-surface">88</div>
-</div>
-<div class="bg-surface-container-lowest p-1.5 rounded-DEFAULT text-center">
-<div class="font-label-sm text-label-sm text-tertiary">PLN</div>
-<div class="font-label-md text-label-md text-tertiary">42</div>
-</div>
-<div class="bg-surface-container-lowest p-1.5 rounded-DEFAULT text-center border border-primary-container/50">
-<div class="font-label-sm text-label-sm text-primary-container">VEL</div>
-<div class="font-label-md text-label-md text-primary-container">94</div>
-</div>
-<div class="bg-surface-container-lowest p-1.5 rounded-DEFAULT text-center">
-<div class="font-label-sm text-label-sm text-on-surface-variant">RIG</div>
-<div class="font-label-md text-label-md text-on-surface">78</div>
-</div>
-<div class="bg-surface-container-lowest p-1.5 rounded-DEFAULT text-center">
-<div class="font-label-sm text-label-sm text-on-surface-variant">PRD</div>
-<div class="font-label-md text-label-md text-on-surface">81</div>
-</div>
-</div>
-</section>
-<!-- 4. THE 'YC PATCH' AUTO-REMEDIATION DIFF STUDIO -->
-<section aria-label="YC Patch Auto-Remediation Diff Studio" class="lg:col-span-7 bg-surface-container-low border border-outline-variant/40 rounded-lg p-space-md flex flex-col justify-between gap-space-md">
-<div class="flex flex-wrap items-center justify-between gap-space-xs">
-<div>
-<h2 class="font-headline-sm text-headline-sm text-on-surface">The 'YC Patch' Auto-Remediation Diff Studio</h2>
-<p class="font-label-sm text-label-sm text-on-surface-variant">TARGET: AGENTS.md // SYNTHESIZED GUARDRAIL</p>
-</div>
-<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-error-container/40 border border-error/40 font-label-sm text-label-sm text-error">
-            SEVERITY: HIGH
-          </span>
-</div>
-<!-- Side-by-Side IDE Patch Card -->
-<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter flex-1">
-<!-- Left Diagnosis Panel -->
-<div class="md:col-span-5 bg-surface-container-lowest border border-outline-variant/40 rounded-lg p-space-sm flex flex-col justify-between gap-space-sm">
-<div class="space-y-space-xs">
-<div class="font-label-sm text-label-sm text-primary-container uppercase">DETECTED PAXEL GROWTH EDGE</div>
-<p class="font-body-md text-body-md font-medium text-on-surface">
-                Growth Edge: 4 Crash Outs over unrequested schema edits
-              </p>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-                Agent repeatedly modified <span class="font-code-diff text-code-diff text-on-surface">prisma/schema.prisma</span> during UI-only tasks, triggering migration rollbacks.
-              </p>
-</div>
-<div class="space-y-1 pt-space-xs border-t border-outline-variant/30">
-<div class="font-label-sm text-label-sm text-on-surface-variant">SESSION EVIDENCE</div>
-<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface bg-surface-container px-2 py-1 rounded-DEFAULT">
-<span>#S-118 • 14m ago</span>
-<span class="text-error">ROLLBACK</span>
-</div>
-<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface bg-surface-container px-2 py-1 rounded-DEFAULT">
-<span>#S-104 • 2h ago</span>
-<span class="text-error">ABORTED</span>
-</div>
-</div>
-</div>
-<!-- Right Real-time Synthesized Code Diff Viewer -->
-<div class="md:col-span-7 bg-surface-container-lowest border border-outline-variant/40 rounded-lg flex flex-col overflow-hidden">
-<!-- Diff Inspection Controls -->
-<div class="flex items-center justify-between px-space-sm py-1.5 bg-surface-container border-b border-outline-variant/40">
-<span class="font-label-md text-label-md text-on-surface">AGENTS.md</span>
-<div class="flex items-center gap-1">
-<button class="diff-mode-btn px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-label-sm bg-surface-container-highest text-on-surface" data-diff-mode="unified" type="button">Unified</button>
-<button class="diff-mode-btn px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" data-diff-mode="split" type="button">Split</button>
-<button class="px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" id="copy-diff-btn" type="button">Copy</button>
-<button class="diff-mode-btn px-1.5 py-0.5 rounded-DEFAULT font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" data-diff-mode="raw" type="button">Raw</button>
-</div>
-</div>
-<!-- Code Diff Body -->
-<div class="p-space-xs font-code-diff text-code-diff overflow-x-auto flex-1" id="diff-viewer-body">
-<div class="flex">
-<span class="w-7 select-none text-on-surface-variant/50 text-right pr-2">12</span>
-<span class="text-on-surface-variant">## Agent Execution Boundaries</span>
-</div>
-<div class="flex">
-<span class="w-7 select-none text-on-surface-variant/50 text-right pr-2">13</span>
-<span class="text-on-surface-variant">- Never run destructive db reset</span>
-</div>
-<div class="flex bg-secondary/15 border-l-2 border-secondary">
-<span class="w-7 select-none text-secondary text-right pr-2">14</span>
-<span class="text-secondary font-medium">+ ### Hard File Boundary: modifications strictly confined to src/components/</span>
-</div>
-<div class="flex">
-<span class="w-7 select-none text-on-surface-variant/50 text-right pr-2">15</span>
-<span class="text-on-surface-variant">- Always verify types before exit</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Tactile Action Footer -->
-<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs border-t border-outline-variant/30">
-<span class="font-label-sm text-label-sm text-on-surface-variant" id="patch-status-text">READY TO APPLY // 1 HUNK (+1/-0)</span>
-<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-fixed font-body-md text-body-md font-medium hover:opacity-90 active:scale-95 transition-all duration-150 inline-flex items-center gap-1.5" id="apply-patch-btn" type="button">
-<span class="material-symbols-outlined" style="font-size: 16px;">bolt</span>
-<span>Apply YC Patch to AGENTS.md</span>
-</button>
-</div>
-</section>
-</div>
+<main>
+  <!-- 2. SCOPE & PRIVACY SWITCHER -->
+  <section class="panel" aria-label="Scope and Privacy Switcher">
+    <div class="panel-header">
+      <span class="panel-title">SCOPE & PRIVACY SWITCHER</span>
+      <span class="panel-status" id="scope-status-readout">MODE: WORKSPACE_SCOPED</span>
+    </div>
+    <div class="switcher-grid">
+      <!-- Switch 1 -->
+      <button class="tactile-switch active" data-switch="workspace" type="button" aria-pressed="true">
+        <div>
+          <div class="switch-info-title">Active Workspace</div>
+          <div class="switch-info-desc">./yc-paxel-core (HEAD)</div>
+        </div>
+        <div class="switch-track">
+          <div class="switch-knob"></div>
+        </div>
+      </button>
+
+      <!-- Switch 2 -->
+      <button class="tactile-switch" data-switch="all-repos" type="button" aria-pressed="false">
+        <div>
+          <div class="switch-info-title">Founder Pulse: All Repos</div>
+          <div class="switch-info-desc">Cross-repo telemetry</div>
+        </div>
+        <div class="switch-track">
+          <div class="switch-knob"></div>
+        </div>
+      </button>
+
+      <!-- Switch 3 -->
+      <button class="tactile-switch" data-switch="strict-privacy" type="button" aria-pressed="false">
+        <div>
+          <div class="switch-info-title">Zero-Repo: Strict Privacy</div>
+          <div class="switch-info-desc">Local AST redaction</div>
+        </div>
+        <div class="switch-track">
+          <div class="switch-knob"></div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- BENTO STUDIO GRID -->
+  <div class="studio-grid">
+    <!-- 3. YC BUILDER PROFILE DOSSIER -->
+    <section class="panel dossier-card" aria-label="YC Builder Profile Dossier">
+      <div>
+        <div class="card-top">
+          <div>
+            <h2 class="card-heading">YC Builder Profile Dossier</h2>
+            <p class="card-sub">5-AXIS TELEMETRY // 140 SESSIONS</p>
+          </div>
+          <span class="archetype-badge">ARCHETYPE: THE VELOCITY MACHINE</span>
+        </div>
+
+        <!-- 5-Axis SVG Radar Chart -->
+        <div class="radar-container">
+          <svg class="radar-svg" viewBox="0 0 320 280" role="img" aria-label="5-Axis Radar Chart: Steering 88, Planning 42, Velocity 94, Rigor 78, Product Instinct 81">
+            <!-- Concentric Pentagon Gridlines -->
+            <polygon points="160,35 255,104 219,216 101,216 65,104" fill="none" stroke="#282a30" stroke-width="1"></polygon>
+            <polygon points="160,55 236,110 207,200 113,200 84,110" fill="none" stroke="#282a30" stroke-width="1"></polygon>
+            <polygon points="160,75 217,117 195,184 125,184 103,117" fill="none" stroke="#282a30" stroke-width="1"></polygon>
+            <polygon points="160,95 198,123 184,168 136,168 122,123" fill="none" stroke="#282a30" stroke-width="1"></polygon>
+            <polygon points="160,115 179,129 172,152 148,152 141,129" fill="none" stroke="#282a30" stroke-width="1"></polygon>
+
+            <!-- Axis Spokes -->
+            <line x1="160" y1="135" x2="160" y2="35" stroke="#282a30" stroke-width="1"></line>
+            <line x1="160" y1="135" x2="255" y2="104" stroke="#282a30" stroke-width="1"></line>
+            <line x1="160" y1="135" x2="219" y2="216" stroke="#282a30" stroke-width="1"></line>
+            <line x1="160" y1="135" x2="101" y2="216" stroke="#282a30" stroke-width="1"></line>
+            <line x1="160" y1="135" x2="65" y2="104" stroke="#282a30" stroke-width="1"></line>
+
+            <!-- Data Polygon: Steering 88, Planning 42, Velocity 94, Rigor 78, Instinct 81 -->
+            <polygon points="160,47 200,122 215,211 114,198 83,110" fill="rgba(255, 102, 0, 0.22)" stroke="#ff6600" stroke-width="2"></polygon>
+
+            <!-- Data Vertices -->
+            <circle cx="160" cy="47" r="4" fill="#ff6600"></circle>
+            <circle cx="200" cy="122" r="4" fill="#ff6600"></circle>
+            <circle cx="215" cy="211" r="4" fill="#ff6600"></circle>
+            <circle cx="114" cy="198" r="4" fill="#ff6600"></circle>
+            <circle cx="83" cy="110" r="4" fill="#ff6600"></circle>
+
+            <!-- Monospace Axis Labels -->
+            <text class="radar-text" x="160" y="20" text-anchor="middle">STEERING: 88</text>
+            <text class="radar-text" x="264" y="104" text-anchor="start">PLANNING: 42</text>
+            <text class="radar-text radar-text-highlight" x="226" y="234" text-anchor="start">VELOCITY: 94</text>
+            <text class="radar-text" x="94" y="234" text-anchor="end">RIGOR: 78</text>
+            <text class="radar-text" x="56" y="104" text-anchor="end">INSTINCT: 81</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Compact Axis Readout Strip -->
+      <div class="readout-strip">
+        <div class="readout-box">
+          <div class="readout-label">STR</div>
+          <div class="readout-val">88</div>
+        </div>
+        <div class="readout-box">
+          <div class="readout-label" style="color: var(--alert-amber);">PLN</div>
+          <div class="readout-val" style="color: var(--alert-amber);">42</div>
+        </div>
+        <div class="readout-box highlight">
+          <div class="readout-label">VEL</div>
+          <div class="readout-val">94</div>
+        </div>
+        <div class="readout-box">
+          <div class="readout-label">RIG</div>
+          <div class="readout-val">78</div>
+        </div>
+        <div class="readout-box">
+          <div class="readout-label">PRD</div>
+          <div class="readout-val">81</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THE 'YC PATCH' AUTO-REMEDIATION DIFF STUDIO -->
+    <section class="panel patch-card" aria-label="YC Patch Auto-Remediation Diff Studio">
+      <div class="card-top">
+        <div>
+          <h2 class="card-heading">The 'YC Patch' Auto-Remediation Diff Studio</h2>
+          <p class="card-sub">TARGET: AGENTS.md // SYNTHESIZED GUARDRAIL</p>
+        </div>
+        <span class="severity-tag">SEVERITY: HIGH</span>
+      </div>
+
+      <!-- Side-by-Side Patch Card -->
+      <div class="patch-body-grid">
+        <!-- Left Diagnosis -->
+        <div class="diagnosis-panel">
+          <div>
+            <div class="diagnosis-title">DETECTED PAXEL GROWTH EDGE</div>
+            <div class="diagnosis-lead">Growth Edge: 4 Crash Outs over unrequested schema edits</div>
+            <div class="diagnosis-desc" style="margin-top: 6px;">
+              Agent repeatedly modified <code>prisma/schema.prisma</code> during UI-only tasks, triggering migration rollbacks.
+            </div>
+          </div>
+
+          <div class="evidence-list">
+            <div class="evidence-header">SESSION EVIDENCE</div>
+            <div class="evidence-chip">
+              <span>#S-118 • 14m ago</span>
+              <span class="evidence-status">ROLLBACK</span>
+            </div>
+            <div class="evidence-chip">
+              <span>#S-104 • 2h ago</span>
+              <span class="evidence-status">ABORTED</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Code Diff Viewer -->
+        <div class="diff-viewer">
+          <div class="diff-toolbar">
+            <span class="diff-filename">AGENTS.md</span>
+            <div class="diff-modes">
+              <button class="diff-btn active" data-mode="unified" type="button">Unified</button>
+              <button class="diff-btn" data-mode="split" type="button">Split</button>
+              <button class="diff-btn" id="copy-diff-btn" type="button">Copy</button>
+              <button class="diff-btn" data-mode="raw" type="button">Raw</button>
+            </div>
+          </div>
+
+          <div class="diff-content" id="diff-body">
+            <div class="diff-row">
+              <span class="diff-num">12</span>
+              <span class="diff-text">## Agent Execution Boundaries</span>
+            </div>
+            <div class="diff-row">
+              <span class="diff-num">13</span>
+              <span class="diff-text">- Never run destructive db reset</span>
+            </div>
+            <div class="diff-row added">
+              <span class="diff-num">14</span>
+              <span class="diff-text">+ ### Hard File Boundary: modifications strictly confined to src/components/</span>
+            </div>
+            <div class="diff-row">
+              <span class="diff-num">15</span>
+              <span class="diff-text">- Always verify types before exit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Footer -->
+      <div class="patch-footer">
+        <span class="patch-status" id="patch-status-text">READY TO APPLY // 1 HUNK (+1/-0)</span>
+        <button class="apply-btn" id="apply-patch-btn" type="button">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-6 10.49z"/></svg>
+          <span>Apply YC Patch to AGENTS.md</span>
+        </button>
+      </div>
+    </section>
+  </div>
 </main>
+
 <script>
-    // Agent selector pills
-    document.querySelectorAll('.agent-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.agent-pill').forEach(p => {
-          p.classList.remove('bg-primary-container', 'text-on-primary-fixed', 'font-semibold');
-          p.classList.add('text-on-surface-variant');
-        });
-        btn.classList.add('bg-primary-container', 'text-on-primary-fixed', 'font-semibold');
-        btn.classList.remove('text-on-surface-variant');
-      });
+  // Agent Selector Tabs
+  document.querySelectorAll('.agent-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.agent-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
     });
+  });
 
-    // Tactile scope & privacy switches
-    const scopeReadout = document.getElementById('scope-status-readout');
-    document.querySelectorAll('.tactile-switch').forEach(sw => {
-      sw.addEventListener('click', () => {
-        const isPressed = sw.getAttribute('aria-pressed') === 'true';
-        const nextState = !isPressed;
-        sw.setAttribute('aria-pressed', String(nextState));
+  // Tactile Scope Switches
+  const scopeReadout = document.getElementById('scope-status-readout');
+  document.querySelectorAll('.tactile-switch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      const isPressed = sw.getAttribute('aria-pressed') === 'true';
+      const nextState = !isPressed;
+      sw.setAttribute('aria-pressed', String(nextState));
+      sw.classList.toggle('active', nextState);
 
-        const track = sw.querySelector('.switch-track');
-        const knob = track.firstElementChild;
-
-        if (nextState) {
-          sw.classList.remove('border-outline-variant/40');
-          sw.classList.add('border-primary-container');
-          track.classList.remove('bg-surface-container-high', 'justify-start');
-          track.classList.add('bg-primary-container', 'justify-end');
-          knob.classList.remove('bg-on-surface-variant');
-          knob.classList.add('bg-on-primary-fixed');
-        } else {
-          sw.classList.remove('border-primary-container');
-          sw.classList.add('border-outline-variant/40');
-          track.classList.remove('bg-primary-container', 'justify-end');
-          track.classList.add('bg-surface-container-high', 'justify-start');
-          knob.classList.remove('bg-on-primary-fixed');
-          knob.classList.add('bg-on-surface-variant');
-        }
-
-        const activeCount = document.querySelectorAll('.tactile-switch[aria-pressed="true"]').length;
-        scopeReadout.textContent = `ACTIVE_FILTERS: ${activeCount}/3`;
-      });
+      const activeCount = document.querySelectorAll('.tactile-switch[aria-pressed="true"]').length;
+      scopeReadout.textContent = `ACTIVE_FILTERS: ${activeCount}/3`;
     });
+  });
 
-    // Diff mode buttons
-    document.querySelectorAll('.diff-mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.diff-mode-btn').forEach(b => {
-          b.classList.remove('bg-surface-container-highest', 'text-on-surface');
-          b.classList.add('text-on-surface-variant');
-        });
-        btn.classList.add('bg-surface-container-highest', 'text-on-surface');
-        btn.classList.remove('text-on-surface-variant');
-      });
+  // Diff Mode Buttons
+  document.querySelectorAll('.diff-btn[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.diff-btn[data-mode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     });
+  });
 
-    // Copy diff
-    const copyBtn = document.getElementById('copy-diff-btn');
-    copyBtn.addEventListener('click', () => {
-      const text = '+ ### Hard File Boundary: modifications strictly confined to src/components/';
-      if (navigator.clipboard) navigator.clipboard.writeText(text);
-      copyBtn.textContent = 'Copied';
-      setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
-    });
+  // Copy Diff Button
+  const copyBtn = document.getElementById('copy-diff-btn');
+  copyBtn.addEventListener('click', () => {
+    const text = '+ ### Hard File Boundary: modifications strictly confined to src/components/';
+    if (navigator.clipboard) navigator.clipboard.writeText(text);
+    copyBtn.textContent = 'Copied';
+    setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+  });
 
-    // Apply YC Patch button
-    const applyBtn = document.getElementById('apply-patch-btn');
-    const patchStatus = document.getElementById('patch-status-text');
-    applyBtn.addEventListener('click', () => {
-      applyBtn.classList.remove('bg-primary-container', 'text-on-primary-fixed');
-      applyBtn.classList.add('bg-secondary', 'text-on-secondary');
-      applyBtn.querySelector('span:last-child').textContent = 'Patch Applied to AGENTS.md';
-      patchStatus.textContent = 'COMMITTED // GUARDRAIL ACTIVE IN WORKSPACE';
-      patchStatus.classList.remove('text-on-surface-variant');
-      patchStatus.classList.add('text-secondary');
-
-      if (isInsideHost) {
-        sendHostRPC('tools/call', {
-          name: 'paxel_apply_patch',
-          arguments: {
-            rule: '+ ### Hard File Boundary: modifications strictly confined to src/components/',
-            target_file: 'AGENTS.md'
-          }
-        });
-      }
-    });
-
-    // --- MCP App Protocol Handshake (SEP-1865) ---
-    const isInsideHost = window.parent && window.parent !== window;
-    let rpcId = 100;
-
-    function sendHostRPC(method, params = {}) {
-      if (!isInsideHost) return;
-      window.parent.postMessage({
-        jsonrpc: '2.0',
-        id: ++rpcId,
-        method: method,
-        params: params
-      }, '*');
-    }
+  // Apply YC Patch Button
+  const applyBtn = document.getElementById('apply-patch-btn');
+  const patchStatus = document.getElementById('patch-status-text');
+  applyBtn.addEventListener('click', () => {
+    applyBtn.classList.add('applied');
+    applyBtn.querySelector('span').textContent = 'Patch Applied to AGENTS.md';
+    patchStatus.textContent = 'COMMITTED // GUARDRAIL ACTIVE IN WORKSPACE';
+    patchStatus.classList.add('applied');
 
     if (isInsideHost) {
-      // 1. Initialize Handshake
-      sendHostRPC('ui/initialize', {
-        name: 'yc-paxel-studio',
-        version: '1.0.0'
-      });
-      sendHostRPC('ui/notifications/initialized', {});
-
-      // 2. Listen for messages from host
-      window.addEventListener('message', (event) => {
-        const msg = event.data;
-        if (!msg || typeof msg !== 'object') return;
-
-        // Tool result delivered
-        if (msg.method === 'ui/notifications/tool-result' || msg.result?.structuredContent) {
-          const data = msg.params?.result?.structuredContent || msg.result?.structuredContent;
-          if (data && data.axes) {
-            console.log('YC Paxel Studio: Live telemetry received from host:', data);
-          }
-        }
-
-        // Host context changed (theme / styles)
-        if (msg.method === 'ui/notifications/host-context-changed') {
-          if (msg.params?.theme === 'light') {
-            document.documentElement.classList.remove('dark');
-          } else {
-            document.documentElement.classList.add('dark');
-          }
+      sendHostRPC('tools/call', {
+        name: 'paxel_apply_patch',
+        arguments: {
+          rule: '+ ### Hard File Boundary: modifications strictly confined to src/components/',
+          target_file: 'AGENTS.md'
         }
       });
     }
-  </script>
-</body></html>
+  });
+
+  // --- MCP App Protocol Handshake (SEP-1865) ---
+  const isInsideHost = window.parent && window.parent !== window;
+  let rpcId = 100;
+
+  function sendHostRPC(method, params = {}) {
+    if (!isInsideHost) return;
+    window.parent.postMessage({
+      jsonrpc: '2.0',
+      id: ++rpcId,
+      method: method,
+      params: params
+    }, '*');
+  }
+
+  if (isInsideHost) {
+    sendHostRPC('ui/initialize', {
+      name: 'yc-paxel-studio',
+      version: '1.0.0'
+    });
+    sendHostRPC('ui/notifications/initialized', {});
+
+    window.addEventListener('message', (event) => {
+      const msg = event.data;
+      if (!msg || typeof msg !== 'object') return;
+
+      if (msg.method === 'ui/notifications/tool-result' || msg.result?.structuredContent) {
+        const data = msg.params?.result?.structuredContent || msg.result?.structuredContent;
+        if (data && data.axes) {
+          console.log('YC Paxel Studio telemetry received:', data);
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>
