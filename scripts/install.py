@@ -11,6 +11,16 @@ import shutil
 import subprocess
 from pathlib import Path
 
+# Fix Windows console UTF-8 encoding
+if sys.platform == "win32":
+    try:
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        if hasattr(sys.stderr, "reconfigure"):
+            sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 PLUGIN_DIR = Path(__file__).resolve().parent.parent
 SERVER_CJS = PLUGIN_DIR / "mcp" / "server.cjs"
 HOME = Path.home()
@@ -42,9 +52,9 @@ def install_antigravity():
     print(f"[*] Installing for Google Antigravity -> {dest}")
     ok = link_directory(PLUGIN_DIR, dest)
     if ok:
-        print("  ✓ Google Antigravity plugin registered successfully!")
+        print("  [+] Google Antigravity plugin registered successfully!")
     else:
-        print("  ✗ Failed to link Antigravity plugin.")
+        print("  [-] Failed to link Antigravity plugin.")
     return ok
 
 def install_claude():
@@ -67,9 +77,9 @@ def install_claude():
             "args": [str(SERVER_CJS).replace("\\", "/")]
         }
         cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-        print(f"  ✓ Added yc-paxel to {cfg_path}")
+        print(f"  [+] Added yc-paxel to {cfg_path}")
     if ok:
-        print("  ✓ Claude Code plugin registered successfully!")
+        print("  [+] Claude Code plugin registered successfully!")
     return ok
 
 def install_cursor_codex():
@@ -88,9 +98,9 @@ def install_cursor_codex():
             "args": [str(SERVER_CJS).replace("\\", "/")]
         }
         cursor_mcp.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-        print("  ✓ Registered in Cursor/Codex MCP config!")
+        print("  [+] Registered in Cursor/Codex MCP config!")
     else:
-        print("  - Cursor directory not found, skipping Cursor config.")
+        print("  [-] Cursor directory not found, skipping Cursor config.")
 
 def main():
     print("=" * 60)
