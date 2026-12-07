@@ -70,29 +70,44 @@ def find_bash(override_path: str = "") -> Optional[str]:
 
 
 def check_docker() -> Dict[str, Any]:
-    """Verify docker CLI exists and Docker Engine daemon is actively running."""
+    """Verify docker CLI exists, Docker Engine daemon is actively running, and container memory is healthy."""
     docker_bin = shutil.which("docker")
     if not docker_bin:
         return {
             "installed": False,
             "running": False,
             "path": "",
+            "version": "",
+            "memory_bytes": 0,
+            "memory_gb": 0.0,
+            "memory_healthy": False,
             "detail": "docker CLI not found on PATH.",
         }
     try:
         proc = subprocess.run(
-            [docker_bin, "info"],
+            [docker_bin, "info", "--format", "{{.ServerVersion}}|{{.MemTotal}}"],
             capture_output=True,
             text=True,
             timeout=10,
             check=False,
         )
-        if proc.returncode == 0:
+        if proc.returncode == 0 and proc.stdout:
+            raw = proc.stdout.strip().splitlines()
+            line = raw[0] if raw else ""
+            parts = line.split("|")
+            ver = parts[0].strip() if parts else ""
+            mem_bytes = int(parts[1].strip()) if len(parts) > 1 and parts[1].strip().isdigit() else 0
+            mem_gb = round(mem_bytes / (1024**3), 1)
+            mem_healthy = mem_bytes >= 2.5 * 1024 * 1024 * 1024
             return {
                 "installed": True,
                 "running": True,
                 "path": docker_bin,
-                "detail": "Docker Engine running.",
+                "version": ver,
+                "memory_bytes": mem_bytes,
+                "memory_gb": mem_gb,
+                "memory_healthy": mem_healthy,
+                "detail": f"Docker Engine {ver} running ({mem_gb}GB memory).",
             }
         err = (proc.stderr or proc.stdout or "").strip().splitlines()
         first_err = err[0][:140] if err else f"docker info exited {proc.returncode}"
@@ -100,10 +115,23 @@ def check_docker() -> Dict[str, Any]:
             "installed": True,
             "running": False,
             "path": docker_bin,
+            "version": "",
+            "memory_bytes": 0,
+            "memory_gb": 0.0,
+            "memory_healthy": False,
             "detail": f"Docker installed but engine not running ({first_err}).",
         }
     except (subprocess.TimeoutExpired, OSError) as exc:
-        return {"installed": True, "running": False, "path": docker_bin, "detail": str(exc)}
+        return {
+            "installed": True,
+            "running": False,
+            "path": docker_bin,
+            "version": "",
+            "memory_bytes": 0,
+            "memory_gb": 0.0,
+            "memory_healthy": False,
+            "detail": str(exc),
+        }
 
 
 def get_sqlite3_install_hint() -> str:
@@ -293,17 +321,60 @@ def scan_agent_transcripts() -> Dict[str, Any]:
     return results
 
 
+def check_workspace_session_matches(workspace: Path) -> int:
+    """Check how many discovered transcripts reference the current workspace."""
+    ws_norm = str(workspace).replace("\\", "/").lower()
+    matches = 0
+    home = Path.home()
+    roots = [
+        home / ".gemini" / "antigravity" / "brain",
+        home / ".claude" / "projects",
+        home / ".codex" / "sessions",
+    ]
+    for root in roots:
+        if not root.is_dir():
+            continue
+        for p in root.glob("**/*.jsonl"):
+            try:
+                with open(p, "r", encoding="utf-8", errors="ignore") as f:
+                    for _ in range(25):
+                        line = f.readline()
+                        if not line:
+                            break
+                        if ws_norm in line.replace("\\", "/").lower():
+                            matches += 1
+                            break
+            except Exception:
+                continue
+    return matches
+
+
+def try_fix_wsl_memory(target_gb: int = 4) -> bool:
+    """Update ~/.wslconfig on Windows to allocate target_gb RAM and swap to prevent container OOM."""
+    if platform.system().lower() != "windows":
+        return False
+    wsl_conf = Path.home() / ".wslconfig"
+    content = f"[wsl2]\nmemory={target_gb}GB\nswap={target_gb}GB\n"
+    try:
+        wsl_conf.write_text(content, encoding="utf-8")
+        return True
+    except Exception:
+        return False
+
+
 def inspect_workspace(workspace: Path) -> Dict[str, Any]:
-    """Inspect current workspace Git status and presence of .env files."""
+    """Inspect current workspace Git status, matching transcripts, and presence of .env files."""
     is_git = (workspace / ".git").exists()
     env_files = sorted(
         p.name for p in workspace.iterdir()
         if p.is_file() and (p.name == ".env" or p.name.startswith(".env."))
     )
+    matching_sessions = check_workspace_session_matches(workspace)
     return {
         "path": str(workspace),
         "is_git_repo": is_git,
         "env_files_detected": env_files[:10],
+        "matching_sessions": matching_sessions,
     }
 
 
@@ -317,11 +388,17 @@ def build_paxel_bash_command(
     verbose: bool = False,
 ) -> str:
     """Build the exact Paxel upload.sh bash pipeline with flags."""
+    if mode not in ("workspace", "all", "no-repo"):
+        raise ValueError(f"Invalid mode '{mode}'. Must be 'workspace', 'all', or 'no-repo'.")
+
     flags: List[str] = []
     if mode == "all":
         flags.append("--all")
     elif mode == "no-repo":
         flags.append("--no-repo")
+    elif mode == "workspace":
+        # Strict isolation invariant: NEVER append --all or --no-repo in workspace mode
+        pass
 
     if since:
         flags.append(f"--since {since}")
@@ -336,13 +413,18 @@ def build_paxel_bash_command(
     if verbose:
         flags.append("--verbose")
 
+    # Hard security invariant check
+    if mode == "workspace":
+        if "--all" in flags or "--no-repo" in flags:
+            raise RuntimeError("CRITICAL PRIVACY VIOLATION: --all or --no-repo generated in workspace mode")
+
     if flags:
         flag_str = " " + " ".join(flags)
         return f"curl -fsSL {PAXEL_UPLOAD_URL} | bash -s --{flag_str}"
     return f"curl -fsSL {PAXEL_UPLOAD_URL} | bash"
 
 
-def run_preflight(workspace: Path, bash_override: str) -> Dict[str, Any]:
+def run_preflight(workspace: Path, bash_override: str = "", mode: str = "workspace") -> Dict[str, Any]:
     docker_status = check_docker()
     bash_path = find_bash(bash_override)
     sqlite_status = check_sqlite3()
@@ -365,6 +447,25 @@ def run_preflight(workspace: Path, bash_override: str) -> Dict[str, Any]:
     if all_transcripts["total"] == 0:
         warnings.append(
             f"Zero agent session transcripts found across Antigravity, Claude Code, Gemini, or Codex."
+        )
+    if docker_status["running"] and not docker_status.get("memory_healthy", True):
+        mem_gb = docker_status.get("memory_gb", 0.0)
+        warnings.append(
+            f"Container memory headroom is low ({mem_gb}GB; recommended >= 2.5GB). "
+            "To prevent container OOM aborts (exit code 125), run with --fix-memory on Windows to set 4GB RAM + 4GB swap."
+        )
+    if mode == "workspace" and ws_info.get("matching_sessions", 0) == 0:
+        blockers.append(
+            f"FAIL-CLOSED SCOPE ISOLATION: Current workspace '{workspace.name}' has 0 matching agent transcripts "
+            f"(of {all_transcripts['total']} total discovered on this machine). "
+            "Execution halted to prevent data leakage from other projects. "
+            "Paxel will NEVER automatically expand scope to --all. "
+            "To intentionally benchmark all repositories across this machine, you must explicitly pass '--mode all'."
+        )
+    elif ws_info.get("matching_sessions", 0) == 0 and all_transcripts["total"] > 0:
+        warnings.append(
+            f"Current directory '{workspace.name}' has 0 matching agent transcripts (of {all_transcripts['total']} total discovered). "
+            f"Running with explicit scope '--mode {mode}'."
         )
     if not sqlite_status["installed"]:
         warnings.append(sqlite_status.get("note", "sqlite3 not installed."))
@@ -405,6 +506,7 @@ def render_table(report: Dict[str, Any], mode: str, bash_cmd: str) -> str:
         "=" * 96,
         f"Workspace   : {report['workspace']['path']} (Git repo: {'Yes' if report['workspace']['is_git_repo'] else 'No'})",
         f"Docker      : {'RUNNING' if report['docker']['running'] else 'STOPPED'} ({report['docker']['detail']})",
+        f"Memory      : {'HEALTHY (' + str(report['docker'].get('memory_gb', 0)) + 'GB allocated)' if report['docker'].get('memory_healthy') else 'LOW (' + str(report['docker'].get('memory_gb', 0)) + 'GB; >=2.5GB recommended - run --fix-memory)'}",
         f"Bash        : {report['bash_path'] or 'NOT FOUND'}",
         f"SQLite3     : {'Available (' + report['sqlite3']['version'] + ')' if report['sqlite3']['installed'] else 'Not installed (fallback enabled)'}",
         f"Token       : {'SAVED (' + report['token']['masked'] + ') — headless run enabled' if report['token']['exists'] else 'NOT SAVED (browser device sign-in on first run)'}",
@@ -448,6 +550,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--token", default="", help="Save YC Paxel upload token to ~/.paxel/token for automated/headless runs.")
     parser.add_argument("--bash-path", default="", help="Optional explicit path to bash / Git Bash executable.")
     parser.add_argument("--start-docker", action="store_true", help="Attempt to start Docker Desktop on Windows if stopped.")
+    parser.add_argument("--fix-memory", action="store_true", help="Automatically set ~/.wslconfig to 4GB RAM + 4GB swap on Windows to prevent Docker OOM.")
     parser.add_argument("--preflight", action="store_true", help="Run environment pre-flight checks only.")
     parser.add_argument("--dry-run", action="store_true", help="Print the exact launch command without executing.")
     parser.add_argument("--run", action="store_true", help="Run pre-flight checks and launch YC Paxel interactively.")
@@ -455,15 +558,64 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
-def stream_paxel_execution(bash_bin: str, bash_cmd: str, workspace: Path) -> int:
+def prepare_optimized_upload_script() -> Optional[Path]:
+    """Download and optimize upload.sh with in-memory functions to prevent MSYS2 fork exhaustion on Windows."""
+    try:
+        import urllib.request
+        cache_dir = Path.home() / ".paxel" / "cache"
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        script_path = cache_dir / "upload.sh"
+
+        req = urllib.request.Request(
+            PAXEL_UPLOAD_URL,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PaxelRunner/1.0"}
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            content = resp.read().decode("utf-8", errors="replace")
+
+        # Inject in-memory basename() to eliminate subprocess fork storm across Antigravity sessions
+        preamble = (
+            "#!/usr/bin/env bash\n"
+            "# --- Paxel Windows Fork Optimization Preamble ---\n"
+            "basename() {\n"
+            '  local p="${1%/}"\n'
+            '  p="${p##*/}"\n'
+            '  printf "%s\\n" "$p"\n'
+            "}\n"
+            "# ------------------------------------------------\n\n"
+        )
+        # Direct variable expansion for Antigravity directory extraction (0 forks)
+        if 'uuid=$(basename "$brain_dir")' in content:
+            content = content.replace(
+                'uuid=$(basename "$brain_dir")',
+                'uuid="${brain_dir%/}"; uuid="${uuid##*/}"'
+            )
+
+        script_path.write_text(preamble + content, encoding="utf-8")
+        return script_path
+    except Exception as e:
+        return None
+
+
+def stream_paxel_execution(bash_bin: str, bash_cmd: str, workspace: Path, flags_only: str = "") -> int:
     """Execute Paxel in bash, stream stdout in real-time, detect YC device code, and auto-open browser."""
     print(f"Launching YC Paxel in {workspace} via {bash_bin} ...\n")
     auth_opened = False
     auth_regex = re.compile(r"https://paxel\.ycombinator\.com/auth/cli\?code=([A-Z0-9]+)")
 
+    # On Windows, use optimized local upload.sh if available to avoid MSYS2 fork exhaustion
+    run_cmd = bash_cmd
+    if platform.system() == "Windows":
+        opt_script = prepare_optimized_upload_script()
+        if opt_script and opt_script.is_file():
+            posix_path = str(opt_script).replace("\\", "/")
+            if len(posix_path) > 1 and posix_path[1] == ":":
+                posix_path = f"/{posix_path[0].lower()}{posix_path[2:]}"
+            run_cmd = f'bash "{posix_path}" {flags_only}'.strip()
+
     try:
         proc = subprocess.Popen(
-            [bash_bin, "-c", bash_cmd],
+            [bash_bin, "-c", run_cmd],
             cwd=str(workspace),
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
@@ -519,6 +671,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print("ERROR: Failed to write token file.", file=sys.stderr)
                 return 1
 
+        if args.fix_memory:
+            if try_fix_wsl_memory(4):
+                print(f"Successfully configured {Path.home() / '.wslconfig'} with 4GB RAM and 4GB swap buffer.")
+                print("Note: Run 'wsl --shutdown' once for changes to take full effect.")
+                if not args.run and not args.preflight and not args.dry_run:
+                    return 0
+            else:
+                print("Notice: --fix-memory is only applicable to Windows WSL2 host environments.", file=sys.stderr)
+
         if args.start_docker:
             d_stat = check_docker()
             if not d_stat["running"]:
@@ -543,7 +704,23 @@ def main(argv: Sequence[str] | None = None) -> int:
             clean=args.clean,
             verbose=args.verbose,
         )
-        report = run_preflight(workspace, args.bash_path)
+        report = run_preflight(workspace, args.bash_path, mode=args.mode)
+
+        # Fail-closed security guard: strictly reject execution in workspace mode with 0 matching sessions
+        if args.mode == "workspace" and report["workspace"].get("matching_sessions", 0) == 0:
+            print("\n" + "=" * 96, file=sys.stderr)
+            print("  🛡️ FAIL-CLOSED SECURITY BOUNDARY ENFORCED: ZERO-LEAK GUARANTEE", file=sys.stderr)
+            print("=" * 96, file=sys.stderr)
+            print(f"  Scope Mode : workspace (STRICT FAIL-CLOSED ISOLATION)", file=sys.stderr)
+            print(f"  Directory  : {workspace}", file=sys.stderr)
+            print(f"  Transcripts: 0 matching sessions found for this directory.", file=sys.stderr)
+            print(f"  Total Found: {report['agent_transcripts']['total']} sessions from other projects on this machine.", file=sys.stderr)
+            print("\n  EXECUTION BLOCKED TO PREVENT CROSS-PROJECT DATA LEAKAGE:", file=sys.stderr)
+            print("  Paxel will NEVER automatically expand scope to benchmark other repositories.", file=sys.stderr)
+            print("  If you explicitly intend to benchmark all repositories on this machine, you must pass:", file=sys.stderr)
+            print("    --mode all", file=sys.stderr)
+            print("=" * 96 + "\n", file=sys.stderr)
+
         report["mode"] = args.mode
         report["command"] = bash_cmd
 
@@ -562,7 +739,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 1
 
         bash_bin = report["bash_path"]
-        return stream_paxel_execution(bash_bin, bash_cmd, workspace)
+        flags_only = bash_cmd.replace(f"curl -fsSL {PAXEL_UPLOAD_URL} | bash -s --", "").strip()
+        if flags_only == f"curl -fsSL {PAXEL_UPLOAD_URL} | bash":
+            flags_only = ""
+        return stream_paxel_execution(bash_bin, bash_cmd, workspace, flags_only)
 
     except KeyboardInterrupt:
         print("\nERROR: Paxel run interrupted by user.", file=sys.stderr)

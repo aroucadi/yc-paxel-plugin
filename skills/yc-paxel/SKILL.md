@@ -22,12 +22,12 @@ Before running Paxel from the current repository folder:
    *(or `python3 scripts/paxel_runner.py --preflight` on POSIX systems)*
 
    This zero-dependency Python 3 standard library script verifies:
-   - **Docker Desktop Engine:** Runs `docker info` to confirm the daemon is actively running (required for `ghcr.io/yc-software/paxel-client`).
+   - **Docker Desktop Engine & Memory:** Runs `docker info` to confirm the daemon is actively running and verifies container memory headroom (>= 2.5GB recommended; auto-fixes low memory via `--fix-memory`).
    - **Bash Runtime:** Resolves POSIX `bash` or Windows Git Bash (including `D:\Program Files\Git\bin\bash.exe` and `C:\Program Files\Git\bin\bash.exe`).
    - **SQLite3 Status:** Verifies whether `sqlite3` is available for capturing Git remotes attribution (graceful fallback if absent).
    - **Auth Token Status:** Checks whether a saved token exists at `~/.paxel/token` (enabling headless runs) or supports `--token <yk_token>`.
    - **Multi-Harness Transcripts:** Scans session logs across Google Antigravity (`~/.gemini/antigravity/brain`), Claude Code (`~/.claude/projects`), Gemini CLI, Codex, and Cursor.
-   - **Current Workspace Git Status:** Detects whether the current directory is a Git repository and checks for `.env*` files for privacy awareness.
+   - **Current Workspace Context & Session Matches:** Detects whether the current directory is a Git repository, checks for `.env*` files, and probes whether current workspace has matching sessions (strictly failing closed if zero sessions match to prevent cross-project data leaks; Paxel will NEVER silently expand scope to `--mode all`).
 
 2. **Load Reference Guides On Demand:**
    - For the 5 Builder Profile dimensions, Archetypes, flag trade-offs, privacy boundary, and Docker/Windows troubleshooting -> read `references/paxel-playbook.md`.
@@ -97,10 +97,11 @@ When the user shares their resulting **YC Builder Profile** (scores across Steer
 ## 2. Strict Anti-Pattern Guardrails (Non-Negotiable)
 
 1. **Never Launch Paxel While Docker Is Stopped:** Always run `--preflight` first; never blindly pipe `curl ... | bash` into a failing daemon.
-2. **Never Mount Regulated/Client Repos Without Asking:** If the current folder appears to be a confidential banking/enterprise workspace, default to recommending `--mode no-repo` and ask for confirmation.
-3. **Never Claim Completion Before Device Auth & Container Exit:** Paxel requires interactive browser sign-in and takes 10–20 minutes; never report a finished Builder Profile without real terminal confirmation.
-4. **Never Fabricate Uncalibrated Scores:** Do not hallucinate or simulate archetypes or 5-axis scores when no benchmark has actually finished.
-5. **Never Hardcode Credentials or Tokens:** Paxel uses interactive device-code authentication; never store YC credentials in repo files.
+2. **Never Auto-Expand Scope Beyond Active Workspace:** If `--mode workspace` finds 0 matching transcripts, halt immediately. Never silently switch to `--all` or upload transcripts from other client projects.
+3. **Never Mount Regulated/Client Repos Without Asking:** If the current folder appears to be a confidential banking/enterprise workspace, default to recommending `--mode no-repo` and ask for confirmation.
+4. **Never Claim Completion Before Device Auth & Container Exit:** Paxel requires interactive browser sign-in and takes 10–20 minutes; never report a finished Builder Profile without real terminal confirmation.
+5. **Never Fabricate Uncalibrated Scores:** Do not hallucinate or simulate archetypes or 5-axis scores when no benchmark has actually finished.
+6. **Never Hardcode Credentials or Tokens:** Paxel uses interactive device-code authentication; never store YC credentials in repo files.
 
 ---
 

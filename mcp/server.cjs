@@ -387,10 +387,6 @@ function handleRequest(msg) {
         }
       };
     }
-          }
-        };
-      }
-    }
 
     if (name === 'paxel_get_dossier') {
       const dossier = getDossier();
@@ -443,6 +439,8 @@ function handleRequest(msg) {
         };
       }
     }
+
+    if (name === 'paxel_apply_patch') {
       const targetFile = args?.target_file || 'AGENTS.md';
       const rule = (args?.rule || '').trim();
       const cwd = process.cwd();
